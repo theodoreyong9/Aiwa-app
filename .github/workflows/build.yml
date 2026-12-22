@@ -1,0 +1,125 @@
+name: Build
+# The application is built here from the private source (aiwa-core) and published as a release of this repository, which is where the phone and the computer download it.
+# The source is read with the secret AIWA_SOURCE_TOKEN (a token that can only read the contents of theodoreyong9/Aiwa-core); nothing of it is published but the installers.
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: 'Branch of the private source to build'
+        type: string
+        default: 'claude/github-repos-audit-scc738'
+      rebuild:
+        description: 'Build again even if this source is already published'
+        type: boolean
+        default: false
+  schedule:
+    - cron: '17 * * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build
+  cancel-in-progress: false
+
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    outputs:
+      new: ${{ steps.source.outputs.new }}
+      sha: ${{ steps.source.outputs.sha }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE_TOKEN: ${{ secrets.AIWA_SOURCE_TOKEN }}
+    steps:
+      - name: Is there something new?
+        id: source
+        run: |
+          # Without the secret nothing can be read: the run says so and ends quietly.
+          if [ -z "$SOURCE_TOKEN" ]; then echo "::warning::The secret AIWA_SOURCE_TOKEN is missing (Settings, Secrets and variables, Actions): nothing was built."; echo "new=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          SHA=$(git ls-remote "https://x-access-token:${SOURCE_TOKEN}@github.com/theodoreyong9/Aiwa-core.git" "refs/heads/${{ inputs.source || 'claude/github-repos-audit-scc738' }}" | cut -f1)
+          if [ -z "$SHA" ]; then echo "::error::The source could not be read with AIWA_SOURCE_TOKEN."; exit 1; fi
+          PUBLISHED=$(gh release view latest --repo "$GITHUB_REPOSITORY" --json body -q .body 2>/dev/null | grep -o 'Source: [0-9a-f]*' | cut -d' ' -f2 || true)
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          # A release is complete only with its four files: if one is missing, the next run builds again.
+          ASSETS=$(gh release view latest --repo "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' 2>/dev/null || true)
+          MISSING=""
+          for f in Aiwa.apk Aiwa.msi Aiwa.dmg Aiwa.deb; do if ! echo "$ASSETS" | grep -qx "$f"; then MISSING="$MISSING $f"; fi; done
+          if [ "$SHA" = "$PUBLISHED" ] && [ -z "$MISSING" ] && [ "${{ inputs.rebuild }}" != "true" ]; then echo "new=false" >> "$GITHUB_OUTPUT"; echo "Already published: $SHA"; else echo "new=true" >> "$GITHUB_OUTPUT"; fi
+
+  android:
+    needs: source
+    if: needs.source.outputs.new == 'true'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: theodoreyong9/Aiwa-core
+          ref: ${{ needs.source.outputs.sha }}
+          token: ${{ secrets.AIWA_SOURCE_TOKEN }}
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.13
+      - name: Test and build
+        env:
+          AIWA_SOURCE_SHA: ${{ needs.source.outputs.sha }}
+        run: gradle -q :core:test :androidApp:assembleDebug
+      - name: Publish the Android application
+        env:
+          SHA: ${{ needs.source.outputs.sha }}
+        run: |
+          cp androidApp/build/outputs/apk/debug/androidApp-debug.apk Aiwa.apk
+          NOTES="The latest build, for Android (Aiwa.apk), Windows (.msi), macOS (.dmg) and Linux (.deb). Each installs over the previous one. Source: ${SHA}"
+          # The release is never deleted: the files of the other systems stay where they are while this build replaces its own.
+          if gh release view latest --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release edit latest --repo "$GITHUB_REPOSITORY" --notes "$NOTES"
+            gh release upload latest Aiwa.apk --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create latest Aiwa.apk --repo "$GITHUB_REPOSITORY" --title "Aiwa" --notes "$NOTES"
+          fi
+
+  desktop:
+    needs: [source, android]
+    if: needs.source.outputs.new == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, task: packageMsi, glob: 'desktopApp/build/compose/binaries/main/msi/*.msi', name: Aiwa.msi }
+          - { os: macos-latest, task: packageDmg, glob: 'desktopApp/build/compose/binaries/main/dmg/*.dmg', name: Aiwa.dmg }
+          - { os: ubuntu-latest, task: packageDeb, glob: 'desktopApp/build/compose/binaries/main/deb/*.deb', name: Aiwa.deb }
+    runs-on: ${{ matrix.os }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: theodoreyong9/Aiwa-core
+          ref: ${{ needs.source.outputs.sha }}
+          token: ${{ secrets.AIWA_SOURCE_TOKEN }}
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.13
+      - name: Package
+        shell: bash
+        env:
+          AIWA_SOURCE_SHA: ${{ needs.source.outputs.sha }}
+          AIWA_BUILD: ${{ github.run_number }}
+        run: |
+          gradle :desktopApp:${{ matrix.task }}
+          cp ${{ matrix.glob }} "${{ matrix.name }}"
+      - name: Add the installer to the release
+        shell: bash
+        run: gh release upload latest "${{ matrix.name }}" --clobber --repo "$GITHUB_REPOSITORY"
