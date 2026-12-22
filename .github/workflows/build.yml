@@ -68,9 +68,14 @@ jobs:
         with:
           gradle-version: 8.13
       - name: Test and build
+        shell: bash
         env:
           AIWA_SOURCE_SHA: ${{ needs.source.outputs.sha }}
-        run: gradle -q :core:test :androidApp:assembleDebug
+        run: |
+          # the tests are not quiet: a failing one is named in the log
+          gradle :core:test --console=plain -i 2>&1 | grep -E "FAILED|PASSED|AssertionFailedError|Exception|expected:|tests completed|BUILD" | head -60
+          test ${PIPESTATUS[0]} -eq 0
+          gradle -q :androidApp:assembleDebug
       - name: Publish the Android application
         env:
           SHA: ${{ needs.source.outputs.sha }}
