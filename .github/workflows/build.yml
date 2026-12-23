@@ -73,7 +73,7 @@ jobs:
           AIWA_SOURCE_SHA: ${{ needs.source.outputs.sha }}
         run: |
           # the tests are not quiet: a failing one is named in the log
-          gradle :core:test --console=plain -i 2>&1 | grep -E "FAILED|PASSED|AssertionFailedError|Exception|expected:|tests completed|BUILD" | head -60
+          gradle :core:test --console=plain -i 2>&1 | grep -E "FAILED|AssertionFailedError|Exception|expected:|tests completed|BUILD|^e: |e: file" | head -60
           test ${PIPESTATUS[0]} -eq 0
           gradle -q :androidApp:assembleDebug
       - name: Publish the Android application
