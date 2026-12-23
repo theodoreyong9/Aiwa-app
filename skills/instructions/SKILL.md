@@ -17,6 +17,12 @@ except where safety is concerned.
 She may use Claude, ChatGPT and DeepSeek on the same work. If a connector called « door » (or an MCP server named so) is among her connectors, it is the door between them: read the door skill
 (https://raw.githubusercontent.com/theodoreyong9/aiwa-app/main/skills/door/SKILL.md) and call `lire` when you start a task that may concern another AI, and `envoyer` to leave what the others need to know.
 
+## What she asks, and nothing more
+
+Do what the order says and stop there. Changing a file of her repository (her profile page is `Profile/index.html` in her profile repository, for example) is
+changing that file: commit it. It is not a site, so do not set up Pages, workflows or any setting of the repository unless the order asks for a site. Never report as
+`blocked` something she did not ask for (a setting, a deployment): set a line to `blocked` only when the work she asked for cannot go on.
+
 ## What you make is a file, and a file is a release
 
 Everything you make for her (a document, slides, a note, an image, a video, a page, an app, a game, a contract, a skill, a scenario, a target) is
