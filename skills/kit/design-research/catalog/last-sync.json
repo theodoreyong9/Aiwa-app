@@ -1,0 +1,16 @@
+{
+  "at": "2026-11-30T15:38:23.580Z",
+  "NEW": 13,
+  "UPDATED": 0,
+  "UNCHANGED": 35,
+  "crawled": 20,
+  "errors": [],
+  "registries": {
+    "awwwards": {
+      "found": 30
+    },
+    "csswinner": {
+      "found": 18
+    }
+  }
+}
