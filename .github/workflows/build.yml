@@ -67,6 +67,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.13
+      # Claude Code runs inside the application, in a small Linux: its program (proot) and its file system are put in the application here, never committed.
+      - uses: docker/setup-qemu-action@v3
+        with:
+          platforms: arm64
+      - name: The engine (proot and the Linux file system)
+        run: engine/prepare.sh
       - name: Test and build
         shell: bash
         env:
