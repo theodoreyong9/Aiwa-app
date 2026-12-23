@@ -142,3 +142,7 @@ At the start of a piece of work, read `Hub/README.md`, then only the skills its 
 
 Several sessions write the hub at once. Change only the files your request concerns, in small commits; before pushing, bring in what the
 others pushed (`git pull --rebase`), and if the same line was changed, keep both.
+
+## Never wait for a cache
+
+After you push, the public address of a file (the page, the raw link) can serve the old version for up to five minutes. Waiting does not publish anything faster and does not clear that cache: it only delays your answer. Check that the right file is on `main` (the commit is there), say that the page may take a few minutes to show it, and finish.
