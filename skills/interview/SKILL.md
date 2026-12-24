@@ -30,7 +30,7 @@ The steps below are for ANOTHER interview of hers (a recruiter's, with its own b
    The key is written `owner/repository~name`.
 2. **The brief is for the visitor's agent**, not for the visitor: who she is, what the page offers, what the agent should ask the visitor and what to tell him, in her words,
    up to 8000 characters. It is public: no secret, no private fact. Tell the agent what it may NOT do (it carries out nothing, it only talks).
-3. **The page.** One plain link, with words that say what it does (the page skill applies; at a visitor's the page runs no script):
+3. **The page.** One plain link, with words that say what it does (the page skill applies):
 
    `<a href="aiwa://interview?key=owner/repository~name">Talk with your own Aiwa</a>`
 

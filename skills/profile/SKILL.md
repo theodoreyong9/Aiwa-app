@@ -18,8 +18,8 @@ The folder `Profile/` of her profile repository is her page: what the others see
   a few dots, or the edge of the next section. A page that scrolls down still opens, but it fights the swipe of the profiles: do not make one.
 - Keep the top margin safe (`env(safe-area-inset-top)`, at least 22px) so that nothing hides under the phone's status bar. If something moves,
   let it move by itself in time rather than with the scroll: a page that holds the finger back is not wanted.
-- At someone else's, her page runs NONE of its scripts: everything that matters must be there without JavaScript (content, layout, media).
-  Scripts are a bonus she sees at home.
+- Her page runs its scripts everywhere: at home, and at the others' in World. A page may use JavaScript for what it shows (a carousel, a film
+  with its sound, an animation); the application gives it no access to anything of the visitor.
 - The agent of a visitor can press the buttons and fill the fields of the page by voice: give every button, link and field words that
   say what it does (its text, or `aria-label`).
 - To let a visitor talk with HIS OWN Aiwa (his engine, his face) from her page, use an interview: a link `aiwa://interview?key=…` in the page; see the interview skill.
