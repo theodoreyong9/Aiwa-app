@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aiwa</title>
+<style>html,body{margin:0;background:#050408;color:#f4efe6;font-family:system-ui,sans-serif}</style></head>
+<body>
+<!-- The same page as the one inside the application (the profile page of the project), read where it lives and shown here one page under the other. -->
+<script>
+var base = 'https://raw.githubusercontent.com/theodoreyong9/Test/HEAD/Profile/';
+fetch(base + 'index.html?t=' + Date.now()).then(function (r) { return r.text(); }).then(function (html) {
+  document.open();
+  document.write(html.replace('<head>', '<head><base href="' + base + '">'));
+  document.close();
+}).catch(function () { document.body.textContent = 'Aiwa: the page could not be read. Try again in a moment.'; });
+</script>
+</body></html>
