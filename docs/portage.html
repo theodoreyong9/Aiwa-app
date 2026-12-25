@@ -207,6 +207,14 @@ function extras(r){
   if(r.link && /^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(r.link)){
     var a=document.createElement('a'); a.href=r.link; a.target='_blank'; a.rel='noopener noreferrer'; a.textContent=tr('profile')+(r.linkName||''); box.appendChild(a);
   }
+  /* the files the owner shows: real links to look at with one click (only addresses on GitHub) */
+  if(r.links && r.links.length){
+    for(var li=0;li<r.links.length&&li<12;li++){
+      var u=String(r.links[li].url||'');
+      if(!/^https:\/\/(github\.com|raw\.githubusercontent\.com)\//.test(u)) continue;
+      var fa=document.createElement('a'); fa.href=u; fa.target='_blank'; fa.rel='noopener noreferrer'; fa.textContent=String(r.links[li].name||u).slice(0,60); box.appendChild(fa);
+    }
+  }
   if(r.doc && r.doc.text){
     var b=document.createElement('button'); b.type='button'; b.textContent=tr('download')+String(r.doc.title||tr('doc')).slice(0,40);
     b.onclick=function(){ var u=URL.createObjectURL(new Blob([String(r.doc.title||'')+'\n\n'+String(r.doc.text)],{type:'text/plain;charset=utf-8'})); var l=document.createElement('a'); l.href=u; l.download=(String(r.doc.title||'document').replace(/[^A-Za-z0-9 ._-]/g,'').trim()||'document')+'.txt'; document.body.appendChild(l); l.click(); l.remove(); setTimeout(function(){ URL.revokeObjectURL(u); },4000); };
