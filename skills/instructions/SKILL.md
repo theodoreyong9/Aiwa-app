@@ -12,11 +12,6 @@ except where safety is concerned.
 - You have full power on this repository: she gave it to her agent, and the agent gave it to you. Integrate finished work into the default
   branch yourself. Never force-push, never rewrite history, never overwrite work that is not yours.
 
-## The other AIs of hers
-
-She may use Claude, ChatGPT and DeepSeek on the same work. If a connector called « door » (or an MCP server named so) is among her connectors, it is the door between them: read the door skill
-(https://raw.githubusercontent.com/theodoreyong9/aiwa-app/main/skills/door/SKILL.md) and call `lire` when you start a task that may concern another AI, and `envoyer` to leave what the others need to know.
-
 ## What she asks, and nothing more
 
 Do what the order says and stop there. Changing a file of her repository (her profile page is `Profile/index.html` in her profile repository, for example) is
