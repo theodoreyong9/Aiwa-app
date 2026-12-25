@@ -1,44 +1,47 @@
-# Vidéos
+# Videos
 
-Promo, tutoriel, animation, film.
+Promo, tutorial, animation, film.
 
-- Format : `.mp4` (H.264 + AAC), 1080p maximum, assez léger pour un téléphone.
-- Chaîne de fabrication : scénario court → plans (images, texte animé, captures) → assemblage `ffmpeg` → voix off si demandée.
-- Un rendu long : programme un contrôle régulier (voir la section « Long work » de `skills/instructions/SKILL.md`) ; ce qui est déjà rendu est gardé.
-- Regarde des images extraites de la vidéo et vérifie la durée et le son avant de publier.
-- Publie selon `skills/release/SKILL.md` avec le tag `video-…`.
+- Format: `.mp4` (H.264 + AAC), 1080p at most, light enough for a phone.
+- Chain: a short scenario → shots (images, animated text, captures) → assembly with `ffmpeg` → a voice-over if she asks for one.
+- A long render: schedule a regular check (see « Long work » in `skills/instructions/SKILL.md`); what is already rendered is kept.
+- Look at images taken from the video and check the duration and the sound before publishing.
+- Publish with the tag `video-…`, following `skills/release/SKILL.md`.
 
-## Qui peut suivre ce skill
+## Who can follow this skill
 
-La fabrication d'une vidéo demande `ffmpeg`, un navigateur sans écran et souvent plusieurs heures de calcul : seule une session capable d'exécuter des programmes (Claude, session cloud) peut la suivre. Une session de l'un des autres moteurs ne peut exécuter aucun programme : elle le dit tout de suite, et propose à la place le scénario, le brief et les pages animées (`video.html`) prêts à être rendus par une session capable.
+Making a video needs `ffmpeg`, a headless browser and often several hours of computing. Only a session that can run programs (Claude, a cloud session) can follow it. A session of one of the other engines runs no
+program: it says so at once, and offers instead the scenario, the brief and the animated pages (`video.html`) ready to be rendered by a session that can.
 
-## Les consignes de qualité
+## The quality
 
-La demande dit la qualité. Sans mot de qualité, prends « moyen ». **Simple** est un format court et rapide ; **moyen** est le standard complet ; **extra** et **max** reprennent le standard et y ajoutent, comme dit plus bas. Les outils (`skills/kit/video-kit`, les registres de musique, de séquences et de modèles 3D libres) sont dans ce dépôt de référence : https://github.com/theodoreyong9/aiwa-app/tree/main/skills/kit
+Her request says the quality; without a word of quality, use **standard** (« moyen »). The tools (`skills/kit/video-kit`, the registers of music, sequences and free 3D models) are in the reference repository:
+https://github.com/theodoreyong9/aiwa-app/tree/main/skills/kit
 
-*Dans ce texte, `<propriétaire>/<dépôt>` est le dépôt de ta session.*
+- **Simple**: short and quick, a few minutes. Animated text pages, a generated rhythm, no voice.
+- **Standard**: the full standard: animated pages, a real music, a short voice.
+- **Extra**: the standard, and cinematic: ideas from real campaigns, real-looking shots from a catalogue, a graded look. Very long to produce.
+- **Max**: the extra, and a real staging. Very long to produce.
 
-## Qualité simple
+Below, `<owner>/<repository>` is the repository of the session, and « her creation » is what the video is about.
 
-Vidéo, qualité SIMPLE (rapide, quelques minutes) :
-si je demande une vidéo de ma création, fais court.
-Écris `brief.md` (le public, UN message, l'appel à l'action) et `script.md` (6 à 10 plans, texte affiché à l'écran), puis `video.html` depuis https://raw.githubusercontent.com/theodoreyong9/aiwa-app/main/skills/kit/video-kit/template/cinematic.html (des pages animées :
-texte qui entre et sort, captures de ma création en gros plan, un changement toutes les 2 à 3 secondes), le rythme généré (`beat.py`, pas de recherche de musique), SANS voix de synthèse ni voix off (le texte à l'écran porte le message), assemble avec `video-kit assemble`, contrôle avec `video-kit check` et corrige UNE fois ce qu'il signale.
-Pas de recherche de campagnes, pas de plans 3D ni de catalogue, pas de critique en plusieurs tours.
-N'invente rien :
-tout ce qui est affiché vient de ce que j'ai fourni ou de ma création.
-Dis-moi que c'est la qualité simple, et ce qui est provisoire (rythme généré, pas de voix).
-Termine par le lien direct vers le fichier (`https://github.com/<propriétaire>/<dépôt>/releases/download/video-<nom>-<AAAAMMJJ>/nom-9x16.mp4`) ;
-dépose-le dans une release du dépôt (tag `video-<nom>-<AAAAMMJJ>`, voir `skills/release/SKILL.md` :
-`gh release create video-<nom>-<AAAAMMJJ> <fichier> --title "<phrase courte>" --notes ""`).
-Façon de travailler, quelle que soit la qualité :
-fais TOUT d'un coup, sans t'arrêter ;
-ne me pose AUCUNE question pendant la vidéo (décide seul, écris tes hypothèses dans `brief.md`) ;
-le temps que ça prend n'est JAMAIS une raison de raccourcir, de sauter une étape ou de t'arrêter avant le rendu final ;
-après CHAQUE étape terminée, commite et pousse ce qu'elle a produit (sur ta branche de travail, comme le dit `skills/instructions/SKILL.md`), pour qu'Aiwa montre où tu en es.
-Ajoute une fois `.github/workflows/aiwa-video.yml` avec exactement ce contenu (il tourne à chaque push qui touche `docs/` :
-il liste les étapes faites et contrôle chaque MP4) :
-`name: aiwa-video
+## How to work, whatever the quality
+
+- Do EVERYTHING in one go, without stopping. Ask her NOTHING during the video: decide alone and write the assumptions in `brief.md`.
+- The time it takes is NEVER a reason to shorten, to skip a step or to stop before the final render.
+- After EACH finished step, commit and push what it produced (on the working branch, as `skills/instructions/SKILL.md` says), so that Aiwa can show where the work is.
+- Invent no statistic, no testimonial, no result: everything shown comes from what she gave or from what is seen in her creation.
+- A video is NOT a slideshow: no capture stays still in the middle with a title above it. Each shot moves: animated text, captures in close-up, a slow zoom or pan, a real page that scrolls, elements that enter and
+  leave on the tempo. A change every 1.5 to 3 seconds, one single art direction. When there is little material (a nearly empty page), make material from what the creation does: animate it, zoom it, isolate a
+  detail, make a graphic of it; never stretch emptiness.
+- `video-kit check` reports `slideshow` when the image moves too little: redo the shot concerned.
+- Say what is provisional (a synthetic voice, a generated music).
+- If Chromium, ffmpeg, Node or access to GitHub is missing, set them up instead of stopping (`apt-get install -y ffmpeg espeak-ng`, `npx playwright install chromium`, `sh skills/kit/video-kit/src/voice-setup.sh`
+  for the natural voice of a voice-over, the GitHub API with the token of the environment).
+- Add once `.github/workflows/aiwa-video.yml` with exactly this content (it runs at every push that touches `docs/`: it lists the steps done and checks each MP4):
+
+```
+name: aiwa-video
 on:
   push:
     paths: ['docs/**']
@@ -57,258 +60,122 @@ jobs:
         run: |
           sudo apt-get install -y -qq ffmpeg > /dev/null
           for v in docs/videos/*.mp4 docs/*.mp4; do [ -e "$v" ] || continue; ffprobe -v error -show_entries format=duration -of csv=p=0 "$v" || exit 1; done
-`
+```
 
-## Qualité moyen (le standard)
+## Delivering
 
-Vidéo, qualité MOYENNE (le standard, sans plans de catalogue ni 3D :
-des pages animées, une vraie musique, une voix courte).
-Vidéo :
-si je demande une vidéo promotionnelle de ma création, lis d'abord https://raw.githubusercontent.com/theodoreyong9/aiwa-app/main/skills/video/PROMO-VIDEO.md (le standard) et suis ses étapes DANS L'ORDRE, en écrivant chacune dans un fichier sous `docs/videos/<nom>/` et en relisant la précédente avant la suivante :
-0 les faits (`facts.md` :
-ce qui est vrai, ce que ma création montre et fait, les vraies captures), 1 le brief (`brief.md` :
-le public, UN message, le ton, la direction artistique prise dans ma création, l'appel à l'action), (AVANT le script, lis https://raw.githubusercontent.com/theodoreyong9/aiwa-app/main/skills/video/SCRIPT-CRAFT.md :
-écris l'histoire en cinq lignes (une personne, un désir, un obstacle, un tournant, un résultat montré), puis soumets `script.md` SEUL à un agent neuf et écris ses questions, réponses et notes dans `critique-script.md` ;
-sous 4 sur l'histoire, la précision, le tournant, l'économie ou la fin, réécris, trois tours au plus, AVANT tout rendu ;
-AVANT le plan de plans, lis https://raw.githubusercontent.com/theodoreyong9/aiwa-app/main/skills/video/VISUAL-GRAMMAR.md et écris `grammar.md` (la métaphore, la distribution des éléments avec leur sens, les contacts entre éléments, un décor héros, la vérification du catalogue) ;
-AVANT le son, lis https://raw.githubusercontent.com/theodoreyong9/aiwa-app/main/skills/video/SOUND-DESIGN.md, écris `sound.md` (une ambiance, un rôle de la musique et deux ou trois effets par scène, un silence) et mesure le résultat avec `node skills/kit/video-kit/src/cli.js check` puis `python3 skills/kit/video-kit/src/sound-check.py film.mp4 --cuts=frames/cuts.json` ;
-tu ne peux pas écouter :
-dis-le et demande-moi d'écouter une fois) ;
-puis la stratégie de la section 0 du guide du réalisateur :
-le contexte, la tension vraie, 6 à 10 idées notées dont tu choisis la meilleure en disant pourquoi les autres perdent, une proposition unique, un pré-mortem de trois risques, et `style.md` (la feuille de style de TOUT le film :
-palette, typographie, mouvements, identité sonore, grade), 2 le script (`script.md` :
-accroche dans les 2 premières secondes, tension, révélation, preuve, appel à l'action, texte de la voix off avec ses secondes, et le tableau des scènes :
-rôle dans l'histoire, émotion voulue, preuve montrée, durée, outil ;
-une scène sans rôle est coupée), 3 le plan de plans (`video.html`, depuis `skills/kit/video-kit/template/cinematic.html` :
-un plan par temps du script, avec son mouvement, sa transition et son son ), 4 le son :
-une vraie musique forte qui porte le rythme, et une voix courte et percutante par-dessus, seulement sur les temps forts.
-Cherche la musique dans le registre :
-`node skills/kit/music-research/src/cli.js search "<l'ambiance voulue>" --bpm=100-130 --energy=4 --credit=ok` depuis le dépôt de référence cloné (sinon `MR_CATALOG_URL=https://raw.githubusercontent.com/theodoreyong9/aiwa-app/main/skills/kit/music-research/catalog/tracks.jsonl`), `--credit=none` pour une musique sans crédit à afficher ;
-écoute ou compare 2 ou 3 candidats, télécharge UNIQUEMENT celle que tu retiens (`music-research fetch <id> musique.mp3`), place les coupes et les phrases sur ses temps forts, assemble avec `video-kit assemble ...
---audio=musique.mp3 --voice=vo.wav --duck=light`, et écris dans `brief.md` le titre, l'auteur, la licence et la source ;
-si le registre donne un crédit, affiche-le en tout petit dans la vidéo ou donne-le-moi pour la description.
-Si la source est injoignable ou si rien ne convient, prends le rythme généré (`beat.py`) et dis-le.
-5 un aperçu en petit, 6 la critique (scène par scène, puis le film entier d'un seul regard :
-arc, cohérence, énergie, voix, fin, section 9 du guide), 7 le rendu final.
-Avant d'écrire le script, lis https://raw.githubusercontent.com/theodoreyong9/aiwa-app/main/skills/kit/video-kit/STYLE.md (une seule langue visuelle par film, un mouvement de caméra différent et évolutif à chaque page, phrases courtes, fin sur le nom) ;
-Les outils sont dans https://raw.githubusercontent.com/theodoreyong9/aiwa-app/main/skills/kit/video-kit/ (Chromium image par image, ffmpeg, `capture`, `beat.py`, `voice.py`, `analyze.py` pour lire un film que tu as le droit de lire, contrôle automatique).
-N'invente aucune statistique, aucun témoignage, aucun résultat :
-tout ce qui est affiché vient de ce que j'ai fourni ou de ce que tu vois dans ma création.
-Une vidéo n'est PAS un diaporama :
-aucune capture ne reste posée au centre avec un titre au-dessus.
-Chaque plan bouge :
-texte qui s'anime, captures en gros plan, zoom ou panoramique lent, vraie page qui défile, éléments qui entrent et sortent sur le tempo.
-Un changement tous les 1,5 à 3 secondes, une seule direction artistique.
-Quand il y a peu de matière (une page presque vide), fabrique de la matière avec ce que la création fait :
-l'animer, la zoomer, en isoler un détail, en faire un graphisme ;
-n'étire pas du vide.
-La critique (étape 6) se fait sur la planche-contact (au moins 8 images extraites à intervalles réguliers), comme un directeur artistique exigeant qui n'a pas vu le code :
-note de 1 à 5 l'accroche, la clarté du message, le rythme, le mouvement de chaque plan, la lisibilité, la direction artistique, le son, l'honnêteté (rien d'inventé) et l'appel à l'action ;
-corrige tout ce qui est sous 4 et recommence l'aperçu, un seul tour ;
-si tu as un outil de sous-agent, confie la critique à un agent neuf qui ne voit que les images et le brief.
-Donne-moi les notes finales telles quelles.
-Le contrôle `video-kit check` signale `slideshow` quand l'image bouge trop peu :
-refais alors le plan concerné.
-Dis aussi ce qui est provisoire (la voix de synthèse, la musique générée).
-Termine toujours par le lien direct vers chaque fichier vidéo (`https://github.com/<propriétaire>/<dépôt>/releases/download/video-<nom>-<AAAAMMJJ>/nom-9x16.mp4`), pour que je le trouve.
-Dépose chaque vidéo dans une release GitHub du dépôt <propriétaire>/<dépôt>, de tag `video-<nom>-<AAAAMMJJ>` (voir `skills/release/SKILL.md` ;
-une release accepte des fichiers jusqu'à 2 Go et ne grossit pas l'historique du dépôt) :
-`gh release create video-<nom>-<AAAAMMJJ> <fichier> --title "<phrase courte>" --notes ""`.
-Si `gh` ne marche pas dans ta session, dépose le fichier dans `docs/videos/` (GitHub refuse un fichier de plus de 100 Mo :
-réencode-le plus léger).
-Ses fichiers d'étapes et son rapport de contrôle restent sous `docs/videos/<nom>/` dans le dépôt (de petits fichiers texte).
-Puis dis-moi en une phrase ce qui est fait.
-Si Chromium, ffmpeg, Node ou un accès GitHub te manquent, mets-les en place toi-même (`apt-get install -y ffmpeg espeak-ng`, `npx playwright install chromium`, `sh skills/kit/video-kit/src/voice-setup.sh` pour la voix naturelle de la voix off, l'API GitHub avec le jeton de l'environnement) au lieu de t'arrêter.
-Si je ne te donne que des documents et pas de scénario :
-lis `https://raw.githubusercontent.com/theodoreyong9/aiwa-app/main/skills/kit/video-kit/conductor/FROM_DOCUMENTS.md` jusqu'à l'étape 5 (notes, brief, `story.json`), et lance `node skills/kit/video-kit/conductor/outline.mjs story.json --docs=<dossier> --seconds=<durée>` pour vérifier que chaque phrase repose sur un passage de mes documents (copié mot pour mot) et tient dans la durée ;
-pas de séquences de catalogue à ce niveau, tes pages animées portent les plans.
-Façon de travailler, quelle que soit la qualité :
-fais TOUT d'un coup, sans t'arrêter ;
-ne me pose AUCUNE question pendant la vidéo (décide seul, écris tes hypothèses dans `brief.md`) ;
-le temps que ça prend n'est JAMAIS une raison de raccourcir, de sauter une étape ou de t'arrêter avant le rendu final ;
-après CHAQUE étape terminée, commite et pousse ce qu'elle a produit (sur ta branche de travail, comme le dit `skills/instructions/SKILL.md`), pour qu'Aiwa montre où tu en es.
-Ajoute une fois `.github/workflows/aiwa-video.yml` avec exactement ce contenu (il tourne à chaque push qui touche `docs/` :
-il liste les étapes faites et contrôle chaque MP4) :
-`name: aiwa-video
-on:
-  push:
-    paths: ['docs/**']
-  workflow_dispatch:
-jobs:
-  stages:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Etapes
-        run: |
-          for d in docs/videos/*/; do [ -d "$d" ] || continue; echo "$d"; for f in facts.md brief.md style.md script.md critique.md video.html; do
-            if [ -e "$d$f" ]; then echo "fait : $f"; else echo "a faire : $f"; fi
-          done; done
-      - name: Controle des films
-        run: |
-          sudo apt-get install -y -qq ffmpeg > /dev/null
-          for v in docs/videos/*.mp4 docs/*.mp4; do [ -e "$v" ] || continue; ffprobe -v error -show_entries format=duration -of csv=p=0 "$v" || exit 1; done
-`
+- End with the direct link to each video file (`https://github.com/<owner>/<repository>/releases/download/video-<name>-<YYYYMMDD>/<name>-9x16.mp4`), so that she finds it.
+- Put each video in a GitHub release of `<owner>/<repository>`, with the tag `video-<name>-<YYYYMMDD>` (see `skills/release/SKILL.md`; a release accepts files up to 2 GB and does not grow the history of the repository):
+  `gh release create video-<name>-<YYYYMMDD> <file> --title "<a short sentence>" --notes ""`.
+  If `gh` does not work in the session, put the file in `docs/videos/` (GitHub refuses a file above 100 MB: re-encode it lighter).
+- The files of the steps and the report of the checks stay under `docs/videos/<name>/` in the repository (small text files).
+- Then tell her in one sentence what is done, and which quality was applied.
 
-## Qualité extra : ce qui s'ajoute au standard, ou le remplace
+## Simple quality
 
-Le reste est celui de la qualité moyen.
+- Write `brief.md` (the audience, ONE message, the call to action) and `script.md` (6 to 10 shots, the text shown on the screen).
+- Then `video.html`, from https://raw.githubusercontent.com/theodoreyong9/aiwa-app/main/skills/kit/video-kit/template/cinematic.html: animated pages, with text that enters and leaves, captures of her creation in
+  close-up, a change every 2 to 3 seconds. The rhythm is generated (`beat.py`, no search for a music), WITHOUT a synthetic voice or a voice-over: the text on the screen carries the message.
+- Assemble with `video-kit assemble`, check with `video-kit check` and fix ONCE what it reports.
+- No search for campaigns, no 3D shots, no catalogue, no critique in several rounds.
+- Tell her it is the simple quality, and what is provisional (the generated rhythm, no voice).
 
-- (remplace « Vidéo, qualité MOYENNE (le standard, sans plans de catalogue ni 3D : des pages animées, une vraie musique, une voix courte). ») :
-  Vidéo, qualité EXTRA (cinématographique, très longue à produire :
-  prends le temps qu'il faut, rien n'est sauté ;
-  pour les scènes d'ambiance que rien d'autre ne sait faire, voir « Plans générés gratuitement » en bas).
-  AVANT de commencer, préviens-moi en une phrase, dans ta première réponse :
-  la qualité extra prend très longtemps (plusieurs heures, les plans 3D et les rendus étant lents), et dis-moi que je peux la remplacer par la qualité moyenne ou simple si je suis pressé ;
-  puis travaille sans attendre ma réponse, et donne-moi l'avancement à chaque étape terminée.
-- (remplace « un plan par temps du script, avec son mouvement, sa transition et son son ), 4 le son : ») :
-  un plan par temps du script, avec son mouvement, sa transition et son son ;
-  c'est ici que tu consultes le registre des objets, lumières et textures (`asset-research`, voir plus bas) pour chaque scène que tu rends réelle, et que tu écris dans `script.md` le choix de chaque scène :
-  page, 3D, footage ou générée), 4 le son :
-- Au stade 1, lis aussi https://raw.githubusercontent.com/theodoreyong9/aiwa-app/main/skills/video/DIRECTOR-PLAYBOOK.md (les règles du métier et la fiche de critique) et cherche des idées dans de vraies campagnes :
-- `node skills/kit/video-research/src/cli.js research "<ma demande>"` depuis le dépôt de référence cloné (sinon `VR_CATALOG_URL=https://raw.githubusercontent.com/theodoreyong9/aiwa-app/main/skills/kit/video-research/catalog/campaigns.jsonl`) ;
-- prends-en 2 ou 3 et cite-les dans `brief.md` (titre, lien, ce que tu en retiens), sans rien copier.
-- Quand un plan doit avoir l'air RÉEL (un objet, un lieu, une matière, une lumière, une personne), lis https://raw.githubusercontent.com/theodoreyong9/aiwa-app/main/skills/kit/video-kit/shots/README.md :
-- une base prise dans un catalogue (`node skills/kit/asset-research/src/cli.js search "…"` :
-- modèles 3D, lumières HDRI et textures libres de droits, tu ne télécharges que ce que tu gardes), TRANSFORMÉE pour le film (un script Blender écrit pour ce plan avec les fonctions de `skills/kit/video-kit/shots/blender/kit.py` ;
-- `sh skills/kit/video-kit/src/shots-setup.sh` d'abord ;
-- regarde UNE image avant de rendre tout), ou fabriquée de toutes pièces si rien n'existe ;
-- puis `video-kit transform` donne le même look à tous les plans, quelle que soit leur origine ;
-- une vraie séquence libre de droits reçoit nos éléments par-dessus (`track.py`, `render --transparent`) ;
-- une personne ou un lieu photographique demande une vraie séquence ou le générateur vidéo à moi (écris les prompts avec `video-kit shotlist` ;
-- si tu ne peux pas, remplace-la par une scène 3D ou dessinée et dis-le :
-- ne me demande rien).
-- Pose la question à CHAQUE scène du script, pas à une seule :
-- quelle chose réelle la rendrait plus forte, et le temps le permet-il ? un appareil devient un appareil en 3D avec l'interface sur son écran (`kit.phone` et une page rendue seule, `?screen=`), un lieu ou une planète une sphère éclairée, un objet l'objet du catalogue ;
-- un schéma, un chiffre ou une phrase reste sur la page, et tu le notes dans `script.md` avec la raison.
-- Un seul `assemble --grade=cinematic --bloom=0.15 --vignette=0.25` donne le même look à tout le film (regarde des images avant et après :
-- un grade trop fort change l'identité).
-- Compte le temps (une image 3D prend 10 à 25 s, 4 s de 3D font une dizaine de minutes) avant de promettre.
-- Pose les clips avec `assemble --clips`.
-- Ne fabrique pas de scène standard réutilisée d'un film à l'autre.
-- Un plan dessiné, rendu en 3D ou généré n'est jamais présenté comme un enregistrement :
-- dis dans ton rapport lequel est quoi, et garde la source et la licence de ce que tu prends dans un catalogue.
-- (remplace « corrige tout ce qui est sous 4 et recommence l'aperçu, un seul tour ; ») :
-  corrige tout ce qui est sous 4 et recommence l'aperçu, jusqu'à trois tours ;
-- (remplace « lis `https://raw.githubusercontent.com/theodoreyong9/aiwa-app/main/skills/kit/video-kit/conductor/FROM_DOCUMENTS.md` jusqu'à l'étape 5 (notes, brief, `story.json`), et lance `node skills/kit/video-kit/conductor/outline.mjs story.json --docs=<dossier> --seconds=<durée>` pour vérifier que chaque phras … ») :
-  suis `https://raw.githubusercontent.com/theodoreyong9/aiwa-app/main/skills/kit/video-kit/conductor/FROM_DOCUMENTS.md` en entier.
-  Tu écris les notes, le brief et `story.json` ;
-  `outline.mjs` refuse toute phrase sans passage source de mes documents, choisit les lieux (index de séquences, jamais le même deux fois de suite) et les transitions par ambiance ;
-  puis `sh skills/kit/video-kit/conductor/make-film.sh film.json <dossier de travail> [musique.wav]` fait le plan, le rendu, la voix, le son et l'assemblage.
-  Un clip manquant est signalé avec les éléments exacts à donner au workflow `Footage` (mode fetch) :
-  lance-le, dépose le clip, relance ;
-  ne le remplace par rien d'autre.
-  Regarde la planche d'images avant de me dire que c'est fini.
-- (remplace « `name: aiwa-video
-on:
-  push:
-    paths: ['docs/**']
-  workflow_dispatch:
-jobs:
-  stages:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Etapes
-        run: |
-          for d in docs/videos/*/; do [ -d "$d" ] || continue; echo "$d"; for f in facts.md brief.md style.md script.md critique.md video.html; do
-            if [ -e "$d$f" ]; then echo "fait : $f"; else echo "a faire : $f"; fi
-          done; done
-      - name: Controle des films
-        run: |
-          sudo apt-get install -y -qq ffmpeg > /dev/null
-          for v in docs/videos/*.mp4 docs/*.mp4; do [ -e "$v" ] || continue; ffprobe -v error -show_entries format=duration -of csv=p=0 "$v" || exit 1; done
-` ») :
-  `name: aiwa-video
-on:
-  push:
-    paths: ['docs/**']
-  workflow_dispatch:
-jobs:
-  stages:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Etapes
-        run: |
-          for d in docs/videos/*/; do [ -d "$d" ] || continue; echo "$d"; for f in facts.md brief.md style.md script.md critique.md video.html; do
-            if [ -e "$d$f" ]; then echo "fait : $f"; else echo "a faire : $f"; fi
-          done; done
-      - name: Controle des films
-        run: |
-          sudo apt-get install -y -qq ffmpeg > /dev/null
-          for v in docs/videos/*.mp4 docs/*.mp4; do [ -e "$v" ] || continue; ffprobe -v error -show_entries format=duration -of csv=p=0 "$v" || exit 1; done
-`
+## Standard quality (the reference)
 
-## Qualité max : ce qui s'ajoute à l'extra, ou le remplace
+The standard, without catalogue shots and without 3D: animated pages, a real music, a short voice.
 
-Le reste est celui de la qualité extra.
+When she asks for a promotional video of her creation, read first https://raw.githubusercontent.com/theodoreyong9/aiwa-app/main/skills/video/PROMO-VIDEO.md (the standard) and follow its steps IN ORDER, writing each in a
+file under `docs/videos/<name>/` and reading the previous one again before the next:
 
-- (remplace « Vidéo, qualité EXTRA (cinématographique, très longue à produire : prends le temps qu'il faut, rien n'est sauté ; pour les scènes d'ambiance que rien d'autre ne sait faire, voir « Plans générés gratuitement » en bas). ») :
-  Vidéo, qualité MAX (le plus haut niveau :
-  tout l'extra, et une mise en scène réelle ;
-  très longue à produire, plusieurs heures, rien n'est sauté ;
-  plans d'ambiance :
-  « Plans générés gratuitement » en bas).
-- (remplace « la qualité extra prend très longtemps (plusieurs heures, les plans 3D et les rendus étant lents), et dis-moi que je peux la remplacer par la qualité moyenne ou simple si je suis pressé ; puis travaille sans attendre ma réponse, et donne-moi l'avancement à chaque étape terminée. ») :
-  la qualité max prend très longtemps (les rendus 3D sont lents), et je peux la remplacer par extra, moyenne ou simple si je suis pressé ;
-  puis travaille sans attendre ma réponse et donne-moi l'avancement à chaque étape.
-- Exigences propres à la qualité MAX :
-- 1 une SCÈNE, pas un objet :
-- au moins la moitié des plans se passent dans un lieu réel en 3D (décor, lumière HDRI et matières pris dans le catalogue, caméra qui bouge, profondeur de champ), lis la section « Make it a scene, not an object » de https://raw.githubusercontent.com/theodoreyong9/aiwa-app/main/skills/kit/video-kit/shots/README.md, et construis ces plans avec `skills/kit/video-kit/shots/blender/examples/desk.py` comme point de départ ;
-- 2 des films différents pour des gens différents :
-- dans le catalogue, ne prends jamais le premier résultat ;
-- retiens les 8 premiers de chaque recherche et tire-en un au hasard avec une graine (`date +%s` mêlé au nom de ma création), tire aussi la palette, l'association de polices et la famille de mouvements de caméra, et écris la graine et tes tirages dans `brief.md` ;
-- 3 UNE seule langue visuelle du début à la fin (jamais une page dans un style puis la suivante dans un autre) ;
-- deux langues ne se mêlent qu'à l'intérieur d'une même scène quand l'une sert l'autre ;
-- 4 un son conçu :
-- `skills/kit/video-kit/src/sfx.py` (souffles, pizzicati, pings, bruit de pièce, montée, impact), la voix naturelle (`sh skills/kit/video-kit/src/voice-setup.sh`) baissée sous la musique, un seul étalonnage (`--grade=cinematic --bloom --grain --vignette`) ;
-- 5 une critique en plusieurs tours sur une planche d'une image par seconde, confiée à un sous-agent neuf, et un film qui finit sur le nom de ma création, jamais sur une vue d'ensemble.
-- (remplace « `name: aiwa-video
-on:
-  push:
-    paths: ['docs/**']
-  workflow_dispatch:
-jobs:
-  stages:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Etapes
-        run: |
-          for d in docs/videos/*/; do [ -d "$d" ] || continue; echo "$d"; for f in facts.md brief.md style.md script.md critique.md video.html; do
-            if [ -e "$d$f" ]; then echo "fait : $f"; else echo "a faire : $f"; fi
-          done; done
-      - name: Controle des films
-        run: |
-          sudo apt-get install -y -qq ffmpeg > /dev/null
-          for v in docs/videos/*.mp4 docs/*.mp4; do [ -e "$v" ] || continue; ffprobe -v error -show_entries format=duration -of csv=p=0 "$v" || exit 1; done
-` ») :
-  `name: aiwa-video
-on:
-  push:
-    paths: ['docs/**']
-  workflow_dispatch:
-jobs:
-  stages:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Etapes
-        run: |
-          for d in docs/videos/*/; do [ -d "$d" ] || continue; echo "$d"; for f in facts.md brief.md style.md script.md critique.md video.html; do
-            if [ -e "$d$f" ]; then echo "fait : $f"; else echo "a faire : $f"; fi
-          done; done
-      - name: Controle des films
-        run: |
-          sudo apt-get install -y -qq ffmpeg > /dev/null
-          for v in docs/videos/*.mp4 docs/*.mp4; do [ -e "$v" ] || continue; ffprobe -v error -show_entries format=duration -of csv=p=0 "$v" || exit 1; done
-`
+0. **The facts** (`facts.md`): what is true, what her creation shows and does, the real captures.
+1. **The brief** (`brief.md`): the audience, ONE message, the tone, the art direction taken from her creation, the call to action. Before the script, read
+   https://raw.githubusercontent.com/theodoreyong9/aiwa-app/main/skills/kit/video-kit/STYLE.md (one single visual language per film, a different and evolving camera move on each page, short sentences, an end on
+   the name). Then the strategy of section 0 of the director's guide: the context, the true tension, 6 to 10 ideas written down from which the best is chosen saying why the others lose, one single proposal, a
+   pre-mortem of three risks, and `style.md` (the style sheet of the WHOLE film: palette, typography, movements, sound identity, grade).
+2. **The script** (`script.md`): a hook in the first 2 seconds, tension, reveal, proof, call to action, the text of the voice-over with its seconds, and the table of the scenes (role in the story, wanted emotion,
+   proof shown, duration, tool; a scene without a role is cut). BEFORE the script, read https://raw.githubusercontent.com/theodoreyong9/aiwa-app/main/skills/video/SCRIPT-CRAFT.md: write the story in five lines (a
+   person, a desire, an obstacle, a turn, a result shown), then submit `script.md` ALONE to a fresh agent and write its questions, answers and notes in `critique-script.md`. Under 4 on the story, the precision,
+   the turn, the economy or the end: rewrite, three rounds at most, BEFORE any render.
+3. **The plan of the shots** (`video.html`, from `skills/kit/video-kit/template/cinematic.html`): one shot per beat of the script, with its movement, its transition and its sound. BEFORE the plan, read
+   https://raw.githubusercontent.com/theodoreyong9/aiwa-app/main/skills/video/VISUAL-GRAMMAR.md and write `grammar.md` (the metaphor, the distribution of the elements with their meaning, the contacts between
+   elements, a hero set, the check against the catalogue).
+4. **The sound**: a real strong music that carries the rhythm, and a short punchy voice over it, only on the strong beats. BEFORE the sound, read
+   https://raw.githubusercontent.com/theodoreyong9/aiwa-app/main/skills/video/SOUND-DESIGN.md and write `sound.md` (one ambience, a role for the music and two or three effects per scene, one silence). Search the
+   music in the register: `node skills/kit/music-research/src/cli.js search "<the wanted ambience>" --bpm=100-130 --energy=4 --credit=ok` from the cloned reference repository (otherwise
+   `MR_CATALOG_URL=https://raw.githubusercontent.com/theodoreyong9/aiwa-app/main/skills/kit/music-research/catalog/tracks.jsonl`), `--credit=none` for a music without a credit to show. Listen to or compare 2 or
+   3 candidates, download ONLY the one that is kept (`music-research fetch <id> music.mp3`), place the cuts and the phrases on its strong beats, assemble with `video-kit assemble ... --audio=music.mp3
+   --voice=vo.wav --duck=light`, and write in `brief.md` the title, the author, the licence and the source. If the register gives a credit, show it very small in the video or give it to her for the description.
+   If the source cannot be reached or nothing fits, take the generated rhythm (`beat.py`) and say so. Measure the result with `node skills/kit/video-kit/src/cli.js check`, then
+   `python3 skills/kit/video-kit/src/sound-check.py film.mp4 --cuts=frames/cuts.json`. The session cannot listen: it says so and asks her to listen once.
+5. **A small preview.**
+6. **The critique**, shot by shot, then the whole film at one glance: arc, coherence, energy, voice, end, section 9 of the guide. It is done on the contact sheet (at least 8 images taken at regular intervals), like
+   a demanding art director who has not seen the code: score from 1 to 5 the hook, the clarity of the message, the rhythm, the movement of each shot, the legibility, the art direction, the sound, the honesty
+   (nothing invented) and the call to action. Fix everything under 4 and redo the preview, one round only. With a sub-agent tool, give the critique to a fresh agent that sees only the images and the brief. Give
+   her the final scores as they are.
+7. **The final render.**
 
-## Plans générés gratuitement (qualités extra et max)
+The tools are in https://raw.githubusercontent.com/theodoreyong9/aiwa-app/main/skills/kit/video-kit/ (Chromium image by image, ffmpeg, `capture`, `beat.py`, `voice.py`, `analyze.py` to read a film one has the right
+to read, automatic check).
 
-Pour une scène d'ambiance qu'aucun outil du kit ne sait faire (une foule, une rue au crépuscule, une lumière, un visage), essaie d'abord un générateur ouvert hébergé gratuitement sur Hugging Face (un « Space » ZeroGPU qui fait tourner Wan 2.2 ou LTX-Video), avant de me demander des clips d'un générateur payant : `python3 video-kit/src/hf-clip.py "<prompt du plan>" aiwa-videos/clips/<id>.mp4 --space <propriétaire/nom> [--api-name /generate] [--arg clé=valeur …]`. Lis d'abord ce que le Space demande (`--show-api`) : les Spaces changent et leurs paramètres diffèrent, rien n'est figé. Installe `python3 -m pip install gradio_client` si besoin. LTX-Video est bien plus rapide que Wan 2.2 : il consomme moins de quota.
+When she gives only documents and no scenario: read `https://raw.githubusercontent.com/theodoreyong9/aiwa-app/main/skills/kit/video-kit/conductor/FROM_DOCUMENTS.md` up to step 5 (notes, brief, `story.json`), and
+run `node skills/kit/video-kit/conductor/outline.mjs story.json --docs=<folder> --seconds=<duration>` to check that every sentence rests on a passage of her documents (copied word for word) and fits in the
+duration. No catalogue sequences at this level: the animated pages carry the shots.
 
-Préviens-moi AVANT de lancer, en une phrase : sans clé Hugging Face, le calcul gratuit est de quelques minutes par jour, ce qui fait quelques plans seulement (le quota est du temps de calcul, pas de vidéo), et il se renouvelle le lendemain. Si je n'ai pas de clé, dis-moi de créer un jeton gratuit sur huggingface.co/settings/tokens et de te le donner (variable `HF_TOKEN`) : un compte gratuit donne plus de minutes par jour, l'abonnement bien plus. Si le script répond que le quota est atteint (code 3), n'insiste pas : garde ce que tu as, finis le film avec les plans déjà obtenus et le moteur cinématographique, et dis-moi quels plans il manque.
+## Extra quality: what is added to the standard, or replaces it
 
-Ces plans sont des illustrations générées : dis-le dans `brief.md` et dans ton rapport (le Space, le modèle, le prompt), jamais comme des prises de vue réelles, et ne génère pas le visage d'une personne réelle. Si le Space est indisponible ou en file d'attente trop longue, passe à la suite sans attendre.
+Everything of the standard holds, and:
+
+- **Before starting, warn her in one sentence, in the first answer**: the extra quality takes very long (several hours, the 3D shots and the renders being slow), and she can replace it by the standard or the simple
+  quality if she is in a hurry. Then work without waiting for her answer, and give her the progress at each finished step.
+- **Stage 1**: read also https://raw.githubusercontent.com/theodoreyong9/aiwa-app/main/skills/video/DIRECTOR-PLAYBOOK.md (the rules of the craft and the critique sheet), and look for ideas in real campaigns:
+  `node skills/kit/video-research/src/cli.js research "<her request>"` from the cloned reference repository (otherwise
+  `VR_CATALOG_URL=https://raw.githubusercontent.com/theodoreyong9/aiwa-app/main/skills/kit/video-research/catalog/campaigns.jsonl`). Take 2 or 3 and quote them in `brief.md` (title, link, what is kept from
+  them), copying nothing.
+- **Stage 3**: this is where the register of objects, lights and textures (`asset-research`, below) is consulted for each scene made real, and where the choice of each scene is written in `script.md`: page, 3D,
+  footage or generated.
+- **A shot that must look REAL** (an object, a place, a material, a light, a person): read https://raw.githubusercontent.com/theodoreyong9/aiwa-app/main/skills/kit/video-kit/shots/README.md. Start from a base taken
+  from a catalogue (`node skills/kit/asset-research/src/cli.js search "…"`: free 3D models, HDRI lights and textures, download only what is kept), TRANSFORMED for the film (a Blender script written for this shot with
+  the functions of `skills/kit/video-kit/shots/blender/kit.py`; `sh skills/kit/video-kit/src/shots-setup.sh` first; look at ONE image before rendering everything), or made from scratch if nothing exists. Then
+  `video-kit transform` gives the same look to all shots, whatever their origin. A real free sequence receives our elements over it (`track.py`, `render --transparent`). A photographic person or place needs a
+  real sequence or her own video generator (write the prompts with `video-kit shotlist`); if that is not possible, replace it by a 3D or drawn scene and say so; ask her nothing.
+- Ask the question for EVERY scene of the script, not for one only: what real thing would make it stronger, and does the time allow it? A device becomes a 3D device with the interface on its screen (`kit.phone`
+  and a page rendered alone, `?screen=`), a place or a planet a lit sphere, an object the object of the catalogue; a diagram, a figure or a sentence stays on the page, noted in `script.md` with the reason.
+- A single `assemble --grade=cinematic --bloom=0.15 --vignette=0.25` gives the same look to the whole film (look at images before and after: a grade too strong changes the identity).
+- Count the time (a 3D image takes 10 to 25 s, 4 s of 3D make about ten minutes) before promising. Lay the clips with `assemble --clips`.
+- Do not make a standard scene reused from one film to the next.
+- A shot that is drawn, rendered in 3D or generated is never presented as a recording: say in the report which is which, and keep the source and the licence of what is taken from a catalogue.
+- The critique (stage 6) goes up to three rounds instead of one.
+- With only documents and no scenario, follow `https://raw.githubusercontent.com/theodoreyong9/aiwa-app/main/skills/kit/video-kit/conductor/FROM_DOCUMENTS.md` in full. Write the notes, the brief and `story.json`;
+  `outline.mjs` refuses any sentence without a source passage of her documents, chooses the places (an index of sequences, never the same one twice in a row) and the transitions by ambience; then
+  `sh skills/kit/video-kit/conductor/make-film.sh film.json <working folder> [music.wav]` makes the plan, the render, the voice, the sound and the assembly. A missing clip is reported with the exact elements to
+  give to the `Footage` workflow (fetch mode): run it, put the clip, run again; replace it by nothing else. Look at the contact sheet before telling her it is finished.
+- For the ambience scenes that nothing else can make, see « Generated shots » below.
+
+## Max quality: what is added to the extra
+
+Everything of the extra holds, with a real staging; very long to produce, several hours, nothing is skipped. Before starting, warn her in one sentence: the max quality takes very long (the 3D renders are slow),
+and she can replace it by extra, standard or simple if she is in a hurry; then work without waiting for her answer and give her the progress at each step. The requirements of the MAX quality:
+
+1. **A SCENE, not an object.** At least half of the shots take place in a real place in 3D (a set, an HDRI light and materials taken from the catalogue, a moving camera, depth of field). Read the section
+   « Make it a scene, not an object » of https://raw.githubusercontent.com/theodoreyong9/aiwa-app/main/skills/kit/video-kit/shots/README.md, and build these shots from
+   `skills/kit/video-kit/shots/blender/examples/desk.py` as a starting point.
+2. **Different films for different people.** In the catalogue, never take the first result: keep the first 8 of each search and draw one at random with a seed (`date +%s` mixed with the name of her creation);
+   also draw the palette, the pairing of fonts and the family of camera moves, and write the seed and the draws in `brief.md`.
+3. **ONE visual language** from beginning to end (never a page in one style and the next in another); two languages mix only inside one scene when one serves the other.
+4. **A designed sound**: `skills/kit/video-kit/src/sfx.py` (breaths, pizzicati, pings, room noise, rise, impact), the natural voice (`sh skills/kit/video-kit/src/voice-setup.sh`) lowered under the music, one
+   single grade (`--grade=cinematic --bloom --grain --vignette`).
+5. **A critique in several rounds** on a sheet of one image per second, given to a fresh sub-agent, and a film that ends on the name of her creation, never on an overview.
+
+## Generated shots (extra and max qualities)
+
+For an ambience scene that no tool of the kit can make (a crowd, a street at dusk, a light, a face), try first an open generator hosted free on Hugging Face (a ZeroGPU « Space » that runs Wan 2.2 or LTX-Video),
+before asking her for clips from a paid generator:
+`python3 video-kit/src/hf-clip.py "<prompt of the shot>" aiwa-videos/clips/<id>.mp4 --space <owner/name> [--api-name /generate] [--arg key=value …]`. Read first what the Space asks (`--show-api`): Spaces change
+and their parameters differ, nothing is fixed. Install `python3 -m pip install gradio_client` if needed. LTX-Video is much faster than Wan 2.2: it uses less quota.
+
+Warn her BEFORE starting, in one sentence: without a Hugging Face key, the free computing is a few minutes a day, which makes only a few shots (the quota is computing time, not video), and it renews the next day.
+If she has no key, tell her to create a free token on huggingface.co/settings/tokens and to give it (variable `HF_TOKEN`): a free account gives more minutes a day, a subscription far more. If the script answers
+that the quota is reached (code 3), do not insist: keep what exists, finish the film with the shots already obtained and the cinematic engine, and tell her which shots are missing.
+
+These shots are generated illustrations: say so in `brief.md` and in the report (the Space, the model, the prompt), never as real footage, and never generate the face of a real person. If the Space is
+unavailable or the queue is too long, go on without waiting.
