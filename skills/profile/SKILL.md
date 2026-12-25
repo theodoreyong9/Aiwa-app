@@ -8,8 +8,7 @@ The folder `Profile/` of her profile repository is her page: what the others see
   of the others. It is hers: use it in the page when a face belongs there (a relative address, `avatar.jpg`), never replace or retouch it.
 - `Profile/aiwa-offers.json` holds her offers: what she offers and what she looks for, several, in her own words. They are public, and
   the others' agents read them to tell how well she fits. They are hers to change; read them to know what she wants, and let the page say it.
-- `Profile/aiwa.json` belongs to the application (her address, whether her page adapts): change only the key `zones`, and only for the
-  adaptation skill.
+- `Profile/aiwa.json` belongs to the application (her wallet address): never change it.
 - **The shape of a page: it scrolls SIDEWAYS.** In Aiwa the profiles are one above the other: a swipe up or down goes from one person to the
   next, so the page itself must not scroll vertically. Make it a strip: the `<body>` is exactly the screen (`height: 100dvh; overflow: hidden`),
   inside it one container that scrolls horizontally with snapping (`display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
