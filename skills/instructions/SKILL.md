@@ -27,6 +27,15 @@ If the repository of the session is one of Aiwa (`aiwa-core`, `aiwa-app`, or the
 - Before: say in one line what is wrong or slow there (a turn above four seconds, a repeated error, a version older than the last published build). After: read it again once the new build is on her phone (its `app:` line shows the source of the build) and say what changed, in numbers. A change that the numbers do not show is not proven: say so.
 - The metrics are hers: never copy them into a public repository and never put a key or a token from them in a message.
 
+## When you change Aiwa itself: everything follows
+
+If the work changes the application (its screens, its functions, its texts), it is not finished until all of this is done, or you say in the status file which part is missing:
+
+1. **Every version**: the phone and the computer (Windows, macOS, Linux). What rests on GitHub is written once (`SharedPorts`, `WalletHost`); what belongs to a system is written on both sides, or the difference is written in the specification.
+2. **The specification**: `docs/cahier-des-charges.md` of `aiwa-core`, the same day.
+3. **What Aiwa knows of herself**: the guided tour and its translations, the dictionaries of the languages, the README of `aiwa-app`, this file, the capabilities of the agent. She must be able to explain the new thing when she is asked.
+4. **The checks**: the automatic tests, and the build of every target. Read the result; a target that was not built is not proven.
+
 ## What you make is a file, and a file is a release
 
 Everything you make for her (a document, slides, a note, an image, a video, a page, an app, a game, a contract, a skill, a scenario, a target) is
