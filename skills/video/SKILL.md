@@ -4,7 +4,7 @@ Promo, tutoriel, animation, film.
 
 - Format : `.mp4` (H.264 + AAC), 1080p maximum, assez léger pour un téléphone.
 - Chaîne de fabrication : scénario court → plans (images, texte animé, captures) → assemblage `ffmpeg` → voix off si demandée.
-- Un rendu long : programme un contrôle régulier (voir la consigne « Travail long ») ; ce qui est déjà rendu est gardé.
+- Un rendu long : programme un contrôle régulier (voir la section « Long work » de `skills/instructions/SKILL.md`) ; ce qui est déjà rendu est gardé.
 - Regarde des images extraites de la vidéo et vérifie la durée et le son avant de publier.
 - Publie selon `skills/release/SKILL.md` avec le tag `video-…`.
 
@@ -35,7 +35,7 @@ Façon de travailler, quelle que soit la qualité :
 fais TOUT d'un coup, sans t'arrêter ;
 ne me pose AUCUNE question pendant la vidéo (décide seul, écris tes hypothèses dans `brief.md`) ;
 le temps que ça prend n'est JAMAIS une raison de raccourcir, de sauter une étape ou de t'arrêter avant le rendu final ;
-après CHAQUE étape terminée, commite et pousse ce qu'elle a produit (selon la consigne Push), pour qu'Aiwa montre où tu en es.
+après CHAQUE étape terminée, commite et pousse ce qu'elle a produit (sur ta branche de travail, comme le dit `skills/instructions/SKILL.md`), pour qu'Aiwa montre où tu en es.
 Ajoute une fois `.github/workflows/aiwa-video.yml` avec exactement ce contenu (il tourne à chaque push qui touche `docs/` :
 il liste les étapes faites et contrôle chaque MP4) :
 `name: aiwa-video
@@ -126,7 +126,7 @@ Façon de travailler, quelle que soit la qualité :
 fais TOUT d'un coup, sans t'arrêter ;
 ne me pose AUCUNE question pendant la vidéo (décide seul, écris tes hypothèses dans `brief.md`) ;
 le temps que ça prend n'est JAMAIS une raison de raccourcir, de sauter une étape ou de t'arrêter avant le rendu final ;
-après CHAQUE étape terminée, commite et pousse ce qu'elle a produit (selon la consigne Push), pour qu'Aiwa montre où tu en es.
+après CHAQUE étape terminée, commite et pousse ce qu'elle a produit (sur ta branche de travail, comme le dit `skills/instructions/SKILL.md`), pour qu'Aiwa montre où tu en es.
 Ajoute une fois `.github/workflows/aiwa-video.yml` avec exactement ce contenu (il tourne à chaque push qui touche `docs/` :
 il liste les étapes faites et contrôle chaque MP4) :
 `name: aiwa-video
