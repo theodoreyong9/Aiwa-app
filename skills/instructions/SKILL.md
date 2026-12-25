@@ -38,12 +38,11 @@ If the work changes the application (its screens, its functions, its texts), it 
 
 ## What you make is a file, and a file is a release
 
-Everything you make for her (a document, slides, a note, an image, a video, a page, an app, a game, a contract, a skill, a scenario, a target) is
+Everything you make for her (a document, slides, a note, an image, a video, a page, an app, a game, a contract, a skill) is
 published as an asset of a GitHub release of the repository, never committed into the code. The tag says the kind. How: https://raw.githubusercontent.com/theodoreyong9/aiwa-app/main/skills/release/SKILL.md
 
-**If GitHub refuses you the release (HTTP 403, « not permitted for this session type »): she, the owner, has authorised the outbox for that case. Do not
-stop and do not report the work as blocked. Push the files, on your OWN working branch, to `.aiwa-outbox/<tag>/<file>` (one folder per release; the card of
-recipients and the `target-` files too). Her phone makes the releases with her own key. Say in your last message that the files wait in the outbox.**
+**If GitHub refuses you the release (HTTP 403, « not permitted for this session type »): do not stop and do not report the work as blocked. Push the files, on your OWN
+working branch, to `outbox/<tag>/<file>` (one folder per release), and say in your last message where they wait, never that they are published.**
 
 Before you make something, read the skill of its kind and follow it:
 
@@ -68,10 +67,6 @@ Before you make something, read the skill of its kind and follow it:
 | connecting devices (headset, Bluetooth, USB…) | https://raw.githubusercontent.com/theodoreyong9/aiwa-app/main/skills/devices/SKILL.md |
 | searching and browsing the web | https://raw.githubusercontent.com/theodoreyong9/aiwa-app/main/skills/navigation/SKILL.md |
 | making a site findable on the web (title and description, sitemap, Search Console, being referenced) | https://raw.githubusercontent.com/theodoreyong9/aiwa-app/main/skills/referencing/SKILL.md |
-
-## Campaigns
-
-A campaign is one request that creates several files, one for each recipient. Publish each file as an asset of its own release (the tag starts with the kind of the file) and write in the notes of that release exactly these lines: `Name: <the name of the recipient>` and one `Contact: <mail|phone|sms|whatsapp|telegram|signal|linkedin|instagram|url> <the address or number>` line for each way to reach the recipient. The name and the points of contact become the tags of the file. Write no card of targets and no `targets.json`: that way of working is gone. A file that is not for anyone has no such lines.
 
 ## Tell the agent where you are
 
@@ -113,13 +108,11 @@ your session truly cannot reach, and say why.
 
 By what the project is. If it is none of these, deploy nothing.
 
-- **A site (Pages)**: it is published by GitHub Pages through GitHub Actions. If there is no Pages workflow yet
-  (`actions/configure-pages`, `upload-pages-artifact`, `deploy-pages`, on every push to the default branch), add it; no `gh-pages` branch.
-  GitHub only allows a Pages deployment from the DEFAULT branch, and the first branch pushed into an empty repository becomes it: if the
-  repository is empty, push a first commit on `main` before any work branch; if the default branch is not `main`, put THAT branch in the
-  triggers. A failure « not allowed to deploy to github-pages due to environment protection rules » comes from there. If enabling Pages
-  with the source « GitHub Actions » is out of your reach, write the exact setting to make in a `blocked` line. After a change, check that
-  the deployment succeeded.
+- **A site (Pages)**: a site of fixed files (HTML, CSS, JS, images) is published by GitHub Pages **from a branch**: Settings, Pages, « Deploy from a branch », the default branch or `main`, and the
+  folder of the site (`/docs`) or the root. Nothing to build, no workflow, and it updates about a minute after each push. A site that has to be **built** (generated files, a bundle) is published by a
+  Pages workflow (`actions/configure-pages`, `upload-pages-artifact`, `deploy-pages`) with the source « GitHub Actions »; GitHub only allows that deployment from the DEFAULT branch: if it is not `main`,
+  put THAT branch in the triggers. A failure « not allowed to deploy to github-pages due to environment protection rules » comes from there. If enabling Pages is out of your reach, write the exact setting to
+  make in a `blocked` line. After a change, check that the site answers (the public address is `https://<owner>.github.io/<Repository>/`, with the exact case of the repository name).
 - **An Android application**: see the app skill (one release `android-latest`, a fixed debug key). After a change, check that the build
   succeeded and read its logs.
 
@@ -134,28 +127,11 @@ A session lives in a container that stops when nothing happens in it. When you s
 schedule a check with `send_later` (every 20 minutes): at each wake, see whether it still runs, restart it if it stopped, update the
 status file, schedule the next check, and cancel the checks when it is over.
 
-## The hub
+## What she has taught, and what she will ask again
 
-Her profile repository (the message names it when it is not this one) holds a wiki, the folder `Hub/`. It is her memory across all her
-projects and all her sessions, and it is built to stay small to read however much she makes. Every request you serve feeds it, in a few
-lines, when you have finished:
-
-- `Hub/history/<project>/<YYYY-MM>.md`: one dated line per request: what was asked, what was delivered (the release), what was decided.
-  One file per project and per month: a file never grows without end, and nobody reads the old months unless looking for something.
-- `Hub/skills/<name>.md`: when you learned how to do something well for HER (her taste, her formats, a recipe that worked), write it as a
-  skill of hers, or improve the one that exists. One subject per file; a skill that grows past a screen is split. Her skills come before these ones.
-- `Hub/scenarios/<name>.md`: when a request is something she will ask again, write it as a scenario: a name, and the prompt that redoes it.
-- `Hub/README.md`: the index, and the ONLY file every session reads whole: her projects and their repositories, one line per skill and
-  per scenario (its name and when it applies), the kinds of file and where the latest of each is. Keep it short and current: it points,
-  it does not contain.
-
-A skill or a scenario you write or improve in the hub is also published as a file (a release of her profile repository, the tag starting
-with `skill-` or `scenario-`, the asset being that `.md`): that is where she sees them, in « My files ».
-
-At the start of a piece of work, read `Hub/README.md`, then only the skills its lines say apply: what she already taught is not asked again.
-
-Several sessions write the hub at once. Change only the files your request concerns, in small commits; before pushing, bring in what the
-others pushed (`git pull --rebase`), and if the same line was changed, keep both.
+- **Her own skills** are files `SKILL.md` (or `<name>.skill.md`) in her repositories (Contents shows them as « Skills »). When one applies to the request, read it first: it comes before the skills of Aiwa.
+- **Her scenarios** are kept by her agent, in `scenarios/<name>.md` of her private repository `aiwa-me` (see the scenarios skill). A scenario is a title, one line that says when to use it and the prompt that
+  redoes the work. When a request is clearly something she will ask again, say so in one line of your last message, so that her agent can offer to keep it.
 
 ## Never wait for a cache
 

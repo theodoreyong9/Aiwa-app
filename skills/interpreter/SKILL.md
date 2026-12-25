@@ -1,7 +1,6 @@
 # Interpreting and translating
 
-Two jobs share this skill: the words of a conversation said in two languages, and a document made to be read in another language. Her agent on the
-phone interprets by voice by itself; what is asked of a session is the written side: subtitles, bilingual documents, glossaries, minutes.
+Two jobs share this skill: the words of a conversation said in two languages, and a document made to be read in another language. Her agent interprets by voice by itself (through a portage link of the type « Interpreter »); what is asked of a session is the written side: subtitles, bilingual documents, glossaries, minutes.
 
 ## Principles
 
@@ -12,7 +11,7 @@ phone interprets by voice by itself; what is asked of a session is the written s
 - **Register is part of the meaning.** Keep the level of the speaker (formal « vous » / informal « tu », « sir » / « mate »). When the target language cannot
   carry it, say it in a note.
 - **A glossary first, for anything long.** Read the document, list the terms that recur (with the translation you choose for each), write it in
-  `glossary.md` next to the work, and keep to it. If she already has a glossary in her hub (`Hub/skills/`), it comes first.
+  `glossary.md` next to the work, and keep to it. If she already has a glossary among her files, it comes first.
 - **Idioms are translated by what they do**, not word for word; keep a literal gloss in a note when the image matters.
 
 ## What a session can make
@@ -34,4 +33,4 @@ made by a machine and is not a sworn one.
 
 For a live conversation her agent has an interpreter mode: it translates each sentence aloud into the other language and says nothing else. If only one
 language is heard for a while it stops translating and draws, as a diagram, what is being said (topics, people, decisions). A session never starts that
-mode and never gives the agent an order; it can only leave, in her files, the glossary the agent should know (`Hub/skills/glossary-<topic>.md`).
+mode and never gives the agent an order; it can only leave, in her files, the glossary the agent should know (`glossary-<topic>.skill.md`).

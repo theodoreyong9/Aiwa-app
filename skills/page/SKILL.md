@@ -11,8 +11,7 @@ A web page in a single HTML file.
   (`git clone --depth 1 https://github.com/theodoreyong9/aiwa-app /tmp/aiwa-ref`) and run
   `node /tmp/aiwa-ref/skills/kit/design-research/src/cli.js research "<the request in one sentence>" --format=site`; its README says how
   to read what it returns.
-- Several linked sites (one proposal per recipient, with a summary): one sub-folder per site, RELATIVE links, published together by
-  GitHub Pages; in the release, each site as a page, and its address in its card of recipients (`kind` `url`).
+- Several linked sites: one sub-folder per site, RELATIVE links, published together by GitHub Pages.
 - Open it in a headless browser, read its console, and look at a capture at a phone's width before publishing.
 - Publish with the tag `page-…`.
 
@@ -56,19 +55,7 @@ libraries), what you saw on the captures that the measures do not say, and what 
 Never cite a reference you did not really look at. If the clone or the catalogue cannot be reached, say so in one sentence in the notes
 and design without it (no references.md). Do not add `.research/` to the repository.
 
-## The agent in the page (inside Aiwa)
-
-A page can hold a place for the REAL agent of the visitor, his own face and his own engine, wherever she wants it in the layout: an element with the attribute `data-aiwa-agent`.
-
-`<div data-aiwa-agent style="width:240px;height:240px;border-radius:24px">…what is shown outside Aiwa…</div>`
-
-- In the Aiwa application the agent is drawn exactly over that element (it follows the scroll), and a touch on it opens its ear. The size and the place are the element's: give it a width and a height.
-- Outside Aiwa the element is what the page put inside it (a picture of the face, a sentence, a link to Aiwa): always put something there.
-- The page decides where it is, not what it says: the agent speaks with the visitor's own engine and knows the page (the visitor's agent reads it); it carries out nothing in her name.
-- One place per page. To also let the visitor have a recorded talk with it, see the interview skill (the setting « On Page »).
-
 ## A profile page scrolls sideways
 
 A page of `Profile/index.html` is shown in a place where a swipe up or down changes the person. Its own scroll is therefore horizontal: sections
-side by side, one screen each, with `scroll-snap-type: x mandatory` (see the profile skill for the shape). Any other page (a site, a study) keeps its
-normal vertical scroll.
+side by side, one screen each, with `scroll-snap-type: x mandatory` (see the profile skill for the shape). Outside Aiwa (a browser) the same page may stack its sections one under the other: see the profile skill. Any other page (a site, a study) keeps its normal vertical scroll.

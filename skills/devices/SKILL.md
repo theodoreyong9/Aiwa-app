@@ -5,15 +5,11 @@ screen or a television, a serial board. This skill covers two things: helping he
 
 ## Helping her connect one
 
-Her agent can open the Bluetooth settings of the phone (`open` with the place `bluetooth`) and, in the settings of Aiwa, « Voice and ear » lets her
-choose the device the agent speaks through and listens to (Android 12 and later). A session does not touch the phone: it writes the steps, in her language,
-short, one per line, and the agent says them.
+The phone's own settings do the pairing; the agent cannot touch them. A session writes the steps, in her language, short, one per line, and her agent says them.
 
-- **Bluetooth headset or speaker**: switch it on and put it in pairing mode (the light blinks); on the phone, Settings, Bluetooth, the device in the list of
-  available devices, pair; then in Aiwa, Settings, « Voice and ear », choose it. If the agent hears itself or does not hear her, a wired or Bluetooth headset
-  is the surest remedy: the speaker next to the microphone is what makes an agent hear itself.
-- **A device that does not appear**: switch Bluetooth off and on, remove the old pairing (« forget this device ») and pair again; check that the device is not
-  connected to another phone or computer; charge it.
+- **Bluetooth headset or speaker**: switch it on and put it in pairing mode (the light blinks); on the phone, Settings, Bluetooth, the device in the list of available devices, pair. Aiwa then speaks and
+  listens through it like through any other. If the agent hears itself or does not hear her, a wired or Bluetooth headset is the surest remedy: the speaker next to the microphone is what makes an agent hear itself.
+- **A device that does not appear**: switch Bluetooth off and on, remove the old pairing (« forget this device ») and pair again; check that the device is not connected to another phone or computer; charge it.
 - **A television or a screen** (cast): the phone and the television must be on the same network.
 
 ## Building for a device

@@ -47,7 +47,7 @@ Google must be told the site is hers. Guide her ONE step at a time, in her langu
 3. You put it in the site (the tag in the `<head>` of the home page, or the file at the root), publish, and check that it is online.
 4. She clicks « Verify », then, in « Sitemaps », gives the address of `sitemap.xml`.
 
-If she has connected a connector to her Google account that can do this, use it, saying what you do; otherwise it is done by her.
+It is done by her.
 Optionally the same for Bing Webmaster Tools.
 
 ## 5. What you say at the end
