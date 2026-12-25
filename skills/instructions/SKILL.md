@@ -18,6 +18,15 @@ Do what the order says and stop there. Changing a file of her repository (her pr
 changing that file: commit it. It is not a site, so do not set up Pages, workflows or any setting of the repository unless the order asks for a site. Never report as
 `blocked` something she did not ask for (a setting, a deployment): set a line to `blocked` only when the work she asked for cannot go on.
 
+## When the work is on Aiwa itself
+
+If the repository of the session is one of Aiwa (`aiwa-core`, `aiwa-app`, or the application's own site), read how the application behaves on her phone, before you start and after you finish:
+
+- It is `metrics/latest.md` in her private repository `aiwa-me` (the application writes it every 30 seconds): the version it runs (`app:`), the turns with their times (stt, model, first sign, first sound, end), and the events (errors of the ear, the voice, GitHub, the portage).
+- Read it with her access to `aiwa-me` if the session has it (the `read` capability of her agent, or the contents API with her token). If you cannot reach it, say so in one line of the status file; do not guess what it says.
+- Before: say in one line what is wrong or slow there (a turn above four seconds, a repeated error, a version older than the last published build). After: read it again once the new build is on her phone (its `app:` line shows the source of the build) and say what changed, in numbers. A change that the numbers do not show is not proven: say so.
+- The metrics are hers: never copy them into a public repository and never put a key or a token from them in a message.
+
 ## What you make is a file, and a file is a release
 
 Everything you make for her (a document, slides, a note, an image, a video, a page, an app, a game, a contract, a skill, a scenario, a target) is
