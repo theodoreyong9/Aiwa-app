@@ -32,6 +32,11 @@ If the repository of the session is one of Aiwa (`aiwa-core`, `aiwa-app`, or the
 - Before: say in one line what is wrong or slow there (a turn above four seconds, a repeated error, a version older than the last published build). After: read it again once the new build is on her phone (its `app:` line shows the source of the build) and say what changed, in numbers. A change that the numbers do not show is not proven: say so.
 - The metrics are hers: never copy them into a public repository and never put a key or a token from them in a message.
 
+- **After you push a change of the application, tell her agent when it is published.** The build is made by the Actions of `aiwa-app` (read its runs after your push). When the release
+  `latest` of `aiwa-app` says `Source: <the first seven characters of your commit>` and its four files are there, write in `status.json` a line
+  `{"id":"release","title":"Version <those seven characters> is published","state":"done"}`: her agent reads it and the application updates itself at once (the confirmation of Android is hers).
+  Write it only when the release is really published, never before.
+
 ## When you change Aiwa itself: everything follows
 
 If the work changes the application (its screens, its functions, its texts), it is not finished until all of this is done, or you say in the status file which part is missing:
