@@ -7,7 +7,17 @@ Aiwa is a voice agent that carries out your orders across all your GitHub reposi
 The [latest build](../../releases/tag/latest): Android (`Aiwa.apk`), Windows (`Aiwa.msi`), macOS (`Aiwa.dmg`), Linux (`Aiwa.deb`). Each installs over the previous one.
 
 - **Android** is the whole application: the agent (voice, camera, files), your tags and files, the wallet, your relations, the pages of the world, the links and the portage.
-- **Windows, macOS and Linux** are the agent, your engine (Claude by your subscription, or any engine by its key), your repositories and your relations. The pages of the world, the camera, the files and the wallet are on the phone only, for now.
+- **Windows, macOS and Linux** have the same screens and the same functions (Contents, tags, interviews, portage, links, Soldier, the guided tour, the wallet). What a computer cannot do is what needs the phone's hardware: the microphone, the eye (camera), the photo and the scan of a QR code; a page opens in your browser.
+
+## First launch
+
+A calm setup, one screen at a time: your engine (Claude by your subscription, or any engine by its key), your GitHub, then your two repositories (made for you: a public one for your page, a private one, `aiwa-me`, for your conversations and notes), and you are ready. The wallet asks for nothing until you open it: **Create a wallet** (twelve words to write down) or bring yours.
+
+## What you can do
+
+- **Tags** range your files and say what they are good for. Put a tag in the category Request or Offer and your page proposes an interview; the files under the tag are the context of the agent, read automatically.
+- **Links**, made in Agent or straight from a tag (Data, Tags, « Make a link »): the link of your page, an interview link, or a portage link for someone who has no Aiwa. For each, you can also choose files he opens with one click.
+- **Contents** lists your files, newest first; open one to read it, tag it or duplicate it.
 
 ## How it works: ask Aiwa
 
