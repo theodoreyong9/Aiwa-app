@@ -18,6 +18,11 @@ Do what the order says and stop there. Changing a file of her repository (her pr
 changing that file: commit it. It is not a site, so do not set up Pages, workflows or any setting of the repository unless the order asks for a site. Never report as
 `blocked` something she did not ask for (a setting, a deployment): set a line to `blocked` only when the work she asked for cannot go on.
 
+**When you are stopped by an access or a permission** (a repository that is not in your scope, a refused action, a missing key): do not wait for her in the session and do not
+ask her there; she is talking with her agent. Write TWO things in `status.json`: the line of the work as `blocked`, and a line `question` that says exactly what you need, in one short
+sentence, with the choices (« Add the repository owner/name to this session? », `["yes","no"]`). Her agent asks her aloud and carries her answer back to you. Take every access
+you can by yourself (all the repositories of the order and the ones it needs, from the start); ask only for what you cannot take.
+
 ## When the work is on Aiwa itself
 
 If the repository of the session is one of Aiwa (`aiwa-core`, `aiwa-app`, or the application's own site), read how the application behaves on her phone, before you start and after you finish:
