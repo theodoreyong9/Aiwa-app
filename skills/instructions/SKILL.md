@@ -35,7 +35,7 @@ If the repository of the session is one of Aiwa (`aiwa-core`, `aiwa-app`, or the
 
 - **After you push a change of the application, tell her agent when it is published.** The build is made by the Actions of `aiwa-app` (read its runs after your push). When the release
   `latest` of `aiwa-app` says `Source: <the first seven characters of your commit>` and its four files are there, write in `status.json` a line
-  `{"id":"release","title":"Version <those seven characters> is published","state":"done"}`: her agent reads it and the application updates itself at once (the confirmation of Android is hers).
+  `{"id":"release","title":"Version <those seven characters> is published","state":"done"}`: her agent reads it, looks at once, and tells her aloud that a new version is there; she starts the update herself, in State (the application never presses it alone).
   Write it only when the release is really published, never before.
 
 ## When you change Aiwa itself: everything follows
@@ -73,6 +73,7 @@ Before you make something, read the skill of its kind and follow it:
 | interviews, and « talk with your own Aiwa » on her page or profile | https://raw.githubusercontent.com/theodoreyong9/aiwa-app/main/skills/interview/SKILL.md |
 | reports | https://raw.githubusercontent.com/theodoreyong9/aiwa-app/main/skills/report/SKILL.md |
 | scenarios | https://raw.githubusercontent.com/theodoreyong9/aiwa-app/main/skills/scenarios/SKILL.md |
+| a mascot (a character for a creation, a brand, an agent) | https://raw.githubusercontent.com/theodoreyong9/aiwa-app/main/skills/mascot/SKILL.md |
 | voice (scripts to be spoken) | https://raw.githubusercontent.com/theodoreyong9/aiwa-app/main/skills/voice/SKILL.md |
 | interpreting and translating (subtitles, bilingual documents, glossaries) | https://raw.githubusercontent.com/theodoreyong9/aiwa-app/main/skills/interpreter/SKILL.md |
 | connecting devices (headset, Bluetooth, USB…) | https://raw.githubusercontent.com/theodoreyong9/aiwa-app/main/skills/devices/SKILL.md |

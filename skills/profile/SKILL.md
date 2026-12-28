@@ -4,11 +4,7 @@ The folder `Profile/` of her profile repository is her page: what the others see
 
 - `Profile/index.html` is the page: one self-contained HTML file (the page skill applies), its media next to it in `Profile/media/`,
   referenced by RELATIVE addresses. The repository is public; the application reads the file from GitHub as it is. Nothing else is published.
-- `Profile/avatar.jpg` is her portrait, a square picture she chose on her phone; the application shows it next to her name in the lists
-  of the others. It is hers: use it in the page when a face belongs there (a relative address, `avatar.jpg`), never replace or retouch it.
-- `Profile/aiwa-offers.json` holds her offers: what she offers and what she looks for, several, in her own words. They are public, and
-  the others' agents read them to tell how well she fits. They are hers to change; read them to know what she wants, and let the page say it.
-- `Profile/aiwa.json` belongs to the application (her wallet address): never change it.
+- `Profile/aiwa.json` (her wallet address) and `Profile/aiwa-contracts.json` (the contracts she published) belong to the application: never change them.
 - **The shape of a page: it scrolls SIDEWAYS.** In Aiwa the profiles are one above the other: a swipe up or down goes from one person to the
   next, so the page itself must not scroll vertically. Make it a strip: the `<body>` is exactly the screen (`height: 100dvh; overflow: hidden`),
   inside it one container that scrolls horizontally with snapping (`display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;

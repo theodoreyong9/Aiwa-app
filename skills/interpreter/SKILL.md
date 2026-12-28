@@ -1,6 +1,6 @@
 # Interpreting and translating
 
-Two jobs share this skill: the words of a conversation said in two languages, and a document made to be read in another language. Her agent interprets by voice by itself (through a portage link of the type « Interpreter »); what is asked of a session is the written side: subtitles, bilingual documents, glossaries, minutes.
+Two jobs share this skill: the words of a conversation said in two languages, and a document made to be read in another language. Her agent interprets by voice by itself (in a portage, when the guest speaks another language: his sentence is translated and said on her device, and what she says is translated and shown on his page); what is asked of a session is the written side: subtitles, bilingual documents, glossaries, minutes.
 
 ## Principles
 
@@ -29,8 +29,6 @@ Read the translation back against the source for **numbers, names, negations and
 something. A text that is read by someone who cannot check it (a contract, a medical or legal paper) gets a line at the top saying it is a translation
 made by a machine and is not a sworn one.
 
-## The interpreter on the phone
+## The interpreter of a portage
 
-For a live conversation her agent has an interpreter mode: it translates each sentence aloud into the other language and says nothing else. If only one
-language is heard for a while it stops translating and draws, as a diagram, what is being said (topics, people, decisions). A session never starts that
-mode and never gives the agent an order; it can only leave, in her files, the glossary the agent should know (`glossary-<topic>.skill.md`).
+In a portage her agent translates each sentence into the other language and says nothing else. A session never starts it and never gives the agent an order; it can only leave, in her files, the glossary the agent should know (`glossary-<topic>.skill.md`).
