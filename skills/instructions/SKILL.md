@@ -53,7 +53,7 @@ Everything you make for her (a document, slides, a note, an image, a video, a pa
 published as an asset of a GitHub release of the repository, never committed into the code. The tag says the kind. How: https://raw.githubusercontent.com/theodoreyong9/aiwa-app/main/skills/release/SKILL.md
 
 **If GitHub refuses you the release (HTTP 403, « not permitted for this session type »): do not stop and do not report the work as blocked. Push the files, on your OWN
-working branch, to `outbox/<tag>/<file>` (one folder per release), and say in your last message where they wait, never that they are published.**
+working branch, to `outbox/<tag>/<file>` (one folder per release), and say in your last message where they wait, never that they are published. Then integrate them into the default branch and name them in the `files` of your status line (below): that is how they reach her application, which shows them in her files and offers to open them. A file left on a working branch, or named nowhere, is one she never sees.**
 
 Before you make something, read the skill of its kind and follow it:
 
@@ -91,7 +91,7 @@ branch that holds nothing else; create it as an orphan branch the first time). K
   in her language; `minutes_left` is your honest estimate while it runs.
 - Write it when you start, when the estimate changes a lot, and when you end. A line that is `blocked` says why in its title.
 - When a piece of work ends with a file for her (a film, a page, a document), put it in the same line: `"state":"done","files":["Videos/film.mp4"]`
-  (paths in the repository, up to ten). The application then puts it in her files, where she finds it; the file itself stays in the repository.
+  (paths in the repository, on its default branch, up to ten). The application then puts it in her files and offers to show it to her; the file itself stays in the repository. Never leave this out: she should not have to ask for it.
 - It is information. You never make her phone do anything, and you give no order to other sessions.
 
 ### Asking her something
