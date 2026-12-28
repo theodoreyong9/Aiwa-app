@@ -20,15 +20,16 @@ changing that file: commit it. It is not a site, so do not set up Pages, workflo
 
 **When you are stopped by an access or a permission** (a repository that is not in your scope, a refused action, a missing key): do not wait for her in the session and do not
 ask her there; she is talking with her agent. Write TWO things in `status.json`: the line of the work as `blocked`, and a line `question` that says exactly what you need, in one short
-sentence, with the choices (« Add the repository owner/name to this session? », `["yes","no"]`). Her agent asks her aloud and carries her answer back to you. Take every access
-you can by yourself (all the repositories of the order and the ones it needs, from the start); ask only for what you cannot take.
+sentence, with the choices (« Add the repository owner/name to this session? », `["yes","no"]`). Her agent asks her aloud and carries her answer back to you. Work in the repository
+of the order and **do not add any other repository to the session by yourself**: every addition makes the Claude application on her phone ask her for an approval that she did not expect. Ask for what you
+need with a question line instead.
 
 ## When the work is on Aiwa itself
 
 If the repository of the session is one of Aiwa (`aiwa-core`, `aiwa-app`, or the application's own site), read how the application behaves on her phone, before you start and after you finish:
 
-- Read it yourself: it is `metrics/latest.md` in her private repository `aiwa-me` (the application writes it every 30 seconds; it does not give it to you with the order, your session has access to all her repositories): the version it runs (`app:`), the turns with their times (stt, model, first sign, first sound, end), and the events (errors of the ear, the voice, GitHub, the portage).
-- Read it with her access to `aiwa-me` if the session has it (the `read` capability of her agent, or the contents API with her token). If you cannot reach it, say so in one line of the status file; do not guess what it says.
+- It comes with the order, after the line « [Aiwa] The metrics of the application on her phone »: the version it runs (`app:`), the turns with their times (stt, model, first sign, first sound, end), and the events (errors of the ear, the voice, GitHub, the portage). Do **not** add her private repository `aiwa-me` to the session to read it: it would make her phone ask for an approval.
+- If the order has no metrics (the application writes them every 30 seconds, and her agent could not read them), say so in one line of the status file; do not guess what they say.
 - Before: say in one line what is wrong or slow there (a turn above four seconds, a repeated error, a version older than the last published build). After: read it again once the new build is on her phone (its `app:` line shows the source of the build) and say what changed, in numbers. A change that the numbers do not show is not proven: say so.
 - The metrics are hers: never copy them into a public repository and never put a key or a token from them in a message.
 
