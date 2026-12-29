@@ -94,6 +94,10 @@ branch that holds nothing else; create it as an orphan branch the first time). K
   (paths in the repository, on its default branch, up to ten). The application then puts it in her files and offers to show it to her; the file itself stays in the repository. Never leave this out: she should not have to ask for it.
 - It is information. You never make her phone do anything, and you give no order to other sessions.
 
+### When the order is a question
+
+If what she asked is a question (how a part of the application works, an opinion, a review), put your answer in the line that you set to `done`, in the field `answer`: three or four plain sentences, in her language, the essential only (900 characters at most). Her agent says it to her once. A long answer also goes into a file, as for any work. An `answer` on a line that is not `done` is ignored.
+
 ### Asking her something
 
 If a decision is hers and changes the result, ask it through the same file, with a line whose `state` is `question`:
