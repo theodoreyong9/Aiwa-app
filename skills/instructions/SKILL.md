@@ -108,6 +108,12 @@ If a decision is hers and changes the result, ask it through the same file, with
 Her agent reads the file, asks her aloud, and sends her answer into this conversation as a message. A question never stops you: go on with your
 best assumption, say it in the notes of the release, and correct it when her answer comes. Remove the line once it is answered.
 
+## Never keep her waiting
+
+- **Her answer first.** As soon as you know the answer to what she asked, write it in `status.json` (`answer` on a `done` line), before any build, publication or clean-up.
+- **Never sit in a foreground wait** (a build, a release, a render that takes more than a minute): run it in the background and stay free to answer her.
+- Her application watches the running lines: when neither `status.json` nor the repository has moved for ten minutes (or ten minutes past your `minutes_left`), she is told and you are asked where you are. Raise `minutes_left` when the work is longer than you said.
+
 ## Never wait for her
 
 Do not ask a question in this conversation: nobody reads it. Produce something concrete on reasonable assumptions, and say the assumptions
