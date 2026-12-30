@@ -1220,7 +1220,7 @@ narrow way out by its host: it posts requests (`{ aiwa: 1, id, cmd, args }`) and
 person before it pays. **Limit.** The door's two sides are implemented and tested in `aiwa-lib`; the application of this repository does
 not host published applications, so nothing answers the door in it.
 
-**The application's own use.** The Android application runs the profile page of someone else the same way: its scripts run in a frame with `sandbox="allow-scripts"` and no `allow-same-origin` (`ProfilePage.sandboxed`), so a visited page behaves like a normal page but cannot reach the application's storage, its wallet or its forms. The application keeps its hand on the page (to read the buttons, press one, scroll, apply an adaptation) through a small bridge inside the frame, whose answers are data for the agent, never trusted. The door is not opened for profile pages: nothing in them can pay.
+**The application's own use.** The Android application shows the profile page of someone else in a web view of its own (`PageView.kt`): its scripts run, it may keep its own page storage, file access is off, and the wallet's channel (`window.AiwaHost`) is added to the wallet page's own origin only, so a visited page does not see it. This page is **not** placed in the sandboxed frame described above. What the application reads from the page is data for the agent, never trusted. The door is not opened for profile pages: nothing in them can pay.
 
 *Does not guarantee.* That the application cannot use the network (it can), or that it is not malicious towards its own user (it
 is not reviewed). Storage inside a fully opaque origin is unreliable: an application cannot count on `IndexedDB` persisting
@@ -1290,8 +1290,7 @@ $X$'s key can sign. So an observation is also a *proof*. From proofs alone:
 
 **What the reference wallet does with it.** It reports, it never applies. `standing()` says, for each other identity the log holds, where it
 stands (the higher of the weighted median and what is proven), the proven lower bound, the vote and how many observers made it, whether
-it signed two histories (a fork), and its **pace** against this wallet (§18.4). The page shows it under *Who this phone has seen*, and
-a fork also as a warning under *Receive* once a bundle has been received. The pace is read from the wallet's own log: two of its own
+it signed two histories (a fork), and its **pace** against this wallet (§18.4). The wallet page does not list the identities it has seen; it uses a fork it finds to say how far to trust a payment just received (`trust.js`). The pace is read from the wallet's own log: two of its own
 reception commitments about that identity, and its own epoch when it signed each; it exists only when the wallet progressed between the
 two, and it is not signed or sent to anyone. A rewind is not used: it is judged against what a domain reports *now*, and a payment that
 travelled slowly reports an old state, so it would accuse honest senders. A registry needs none of this for its own protection: it asks
@@ -1501,7 +1500,7 @@ A contract's own action (`signedAction`, §16.2) signs *all* its fields plus `no
 
 Three packages, one workspace (`protocol/`). Dependencies point one way: `aiwa-lib` uses `aiwa-platform`, which uses `aiwa-core`;
 `aiwa-core` needs only `@noble/curves`, `@noble/hashes`, `@scure/bip39` and, optionally, `@solana/web3.js`. Nothing above `aiwa-core`
-may change what counts as a valid state transition. The wallet page (`wallet/`) and the application (`android/`) use the protocol and add no rule to it.
+may change what counts as a valid state transition. The wallet page (`wallet/`) and the application (`androidApp/`, `ui/`, `core/` of `aiwa-core`) use the protocol and add no rule to it.
 
 | Part | What it is |
 |---|---|
@@ -1509,7 +1508,7 @@ may change what counts as a valid state transition. The wallet page (`wallet/`) 
 | `protocol/platform` | transport, replication, storage, bundles, the archive node |
 | `protocol/lib` | the wallet API (`AIWA`, a thin facade over `ledger`, `mining`, `burns`, `payments`, `observer`, `backup`, `evidence`) and the contract SDK |
 | `wallet` | the page that runs the wallet in the application: balances, burn, claim, send and receive, contracts, and the zone |
-| `android` | the application; `android/domain` derives the same key from the same twelve words (checked against `protocol/core`) |
+| `androidApp`, `desktopApp` | the applications: they host the wallet page and keep its secrets (the twelve words) in the encrypted store of the device (`ui/.../WalletHost.kt`); the key is derived by the page, from `protocol/core` |
 
 Where each concept lives:
 
@@ -1531,16 +1530,15 @@ Where each concept lives:
 | Canonical order | §13.4 | `canonical-order.js`; `lib/src/ancestors.js`, `ledger.js` |
 | Replication, offline bundles | §13.6 | `platform/src/replicator.js`, `transport.js`, `webrtc-transport.js`; `lib/src/offline-bundle.js` |
 | Checkpoints | §14 | `checkpoint.js`, `event-log.js` (`pruneBeforeCheckpoint`), `materializer.js` |
-| Recovery | §15 | `solana-wallet.js` (`generateBip39Mnemonic`); `lib/src/backup.js`; `platform/src/archive.js`, `archive-server.js`, `node/aiwa-node.js`; `wallet/src/life.js`, `keys.js`; `android/app/.../data/SecretStore.kt` |
-| Contracts | §16 | `wallet.js` (`contractVerifiers`, `contract-payout`), `contract-registry.js`; `lib/src/contract.js`; `wallet/src/contracts.js`, `contract-loader.js` |
+| Recovery | §15 | `solana-wallet.js` (`generateBip39Mnemonic`); `lib/src/backup.js`; `platform/src/archive.js`, `archive-server.js`, `node/aiwa-node.js`; `wallet/page/src/life.js`, `keys.js`; `ui/.../WalletHost.kt` (`secret-get`, `secret-set`) |
+| Contracts | §16 | `wallet.js` (`contractVerifiers`, `contract-payout`), `contract-registry.js`; `lib/src/contract.js`; `wallet/page/src/contracts-core.js`, `publish.js` |
 | Bundles, the door | §17 | `platform/src/bundle.js`, `serve-worker.js`; `lib/src/door.js` |
 | Causal Tick, hardware roots, relative rate, triangulation | §18 | `causal-tick.js`, `weighted-median.js`, `hardware-attestation.js`, `relative-rate.js`, `triangulation.js`, `position.js` |
 
 ## Appendix D. Verification status
 
-**What the tests cover.** 420 tests in `aiwa-core`, 107 in `aiwa-platform`, 118 in `aiwa-lib`, 17 in the wallet page (the checks before a
-send, the contracts' form and loader, the QR decoder, the zone's signed announcements), and 63 in `android/domain`, among them the
-derivation of the key from the twelve words against vectors produced by `aiwa-core`. Every part is testable on its own; none needs a hosted server.
+**What the tests cover.** 420 tests in `aiwa-core`, 107 in `aiwa-platform`, 118 in `aiwa-lib`, 11 in the wallet page (the checks before a
+send, the contracts' form, the QR decoder, the trust in a received payment). Every part is testable on its own; none needs a hosted server.
 
 **Not demonstrated.**
 
