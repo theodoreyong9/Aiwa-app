@@ -26,10 +26,10 @@ need with a question line instead.
 
 ## When the work is on Aiwa itself
 
-If the repository of the session is one of Aiwa (`aiwa-core`, `aiwa-app`, or the application's own site), read how the application behaves on her phone, before you start and after you finish:
+If the repository of the session is one of Aiwa (`aiwa-core`, `aiwa-app`, or the application's own site), when the order is about how the application behaves on her phone (a slowness, an error, a bug), her agent sends its metrics with it; read them before you start and after you finish:
 
 - It comes with the order, after the line « [Aiwa] The metrics of the application on her phone »: the version it runs (`app:`), the turns with their times (stt, model, first sign, first sound, end), and the events (errors of the ear, the voice, GitHub, the portage). Do **not** add her private repository `aiwa-me` to the session to read it: it would make her phone ask for an approval.
-- If the order has no metrics (the application writes them every 30 seconds, and her agent could not read them), say so in one line of the status file; do not guess what they say.
+- If the order is about how the application behaves and has no metrics (the application writes them every 30 seconds, and her agent could not read them), say so in one line of the status file; do not guess what they say. An order about something else (a title, a layout) comes without them: do not look for them.
 - Before: say in one line what is wrong or slow there (a turn above four seconds, a repeated error, a version older than the last published build). After: read it again once the new build is on her phone (its `app:` line shows the source of the build) and say what changed, in numbers. A change that the numbers do not show is not proven: say so.
 - The metrics are hers: never copy them into a public repository and never put a key or a token from them in a message.
 
