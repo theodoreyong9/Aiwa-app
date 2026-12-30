@@ -38,14 +38,11 @@ If the repository of the session is one of Aiwa (`aiwa-core`, `aiwa-app`, or the
   `{"id":"release","title":"Version <those seven characters> is published","state":"done"}`: her agent reads it, looks at once, and tells her aloud that a new version is there; she starts the update herself, in State (the application never presses it alone).
   Write it only when the release is really published, never before.
 
-## When you change Aiwa itself: everything follows
+## When you change Aiwa itself: keep it light, and leave the rest to follow
 
-If the work changes the application (its screens, its functions, its texts), it is not finished until all of this is done, or you say in the status file which part is missing:
+Make the change on **every version** (the phone and the computer: what rests on GitHub is written once, in `SharedPorts` and `WalletHost`; what belongs to a system is written on both sides, or the difference is written in the specification), and check that it compiles and that the automatic tests pass (the `android` job of the build covers the compile and all the core tests: read its result).
 
-1. **Every version**: the phone and the computer (Windows, macOS, Linux). What rests on GitHub is written once (`SharedPorts`, `WalletHost`); what belongs to a system is written on both sides, or the difference is written in the specification.
-2. **The specification**: `docs/cahier-des-charges.md` of `aiwa-core`, the same day.
-3. **What Aiwa knows of herself**: the guided tour and its translations, the dictionaries of the languages, the README of `aiwa-app`, this file, the capabilities of the agent. She must be able to explain the new thing when she is asked.
-4. **The checks**: the automatic tests, and the build of every target. Read the result; a target that was not built is not proven.
+Do **not** do the rest yourself, it would make the order long for nothing. In the `done` line of your work, put in the field `follow` what remains to be verified, in a few words (« translations of the new texts, the specification, the map, the build of the computer »): the background session of the repository takes it up when nothing works in it any more (see the steward skill). A change of a screen, a function or a text never leaves `follow` empty.
 
 ## What you make is a file, and a file is a release
 
