@@ -9,7 +9,7 @@ events she holds; two people who hold the same events get the same state.
 - A handler is pure: no clock, no randomness, no network. The same events must always give the same state.
 - The identity of a contract is the hash of its source: a new version is a new contract. Say what changed.
 - Test it: replay a sequence of events, including forged and duplicated ones, and check the state.
-- Publish the source file with the tag `contract-…`. She publishes it from her wallet (Wallet, Contracts, Create), where it becomes a
+- Publish the source file with the tag `contract-…`. She publishes it from a line of Contents (« Publish as a contract »), which opens the wallet to sign it: it becomes a
   signed event of her own; you never hold her key.
 
 ## Taking payment
