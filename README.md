@@ -17,7 +17,7 @@ A calm setup, one screen at a time: your engine (Claude by your subscription, or
 
 - **Tags** range your files and say what they are good for. Put a tag in the category Request or Offer and your page proposes an interview; the files under the tag are the context of the agent, read automatically.
 - **Links**, made in Agent or straight from a tag (Data, Tags, « Make a link »): the link of your page, an interview link, or a portage link for someone who has no Aiwa. For each, you can also choose files he opens with one click.
-- **Contents** lists your files, newest first; open one to read it, tag it or duplicate it. What a work session makes for you arrives there by itself, and you can ask your agent to open it. With Claude or ChatGPT, your agent also searches the web when it needs to. If a session you wait for stops moving, your agent tells you and asks it where it is.
+- **Contents** lists your files, newest first; open one to read it, tag it or duplicate it. What a work session makes for you arrives there by itself, and you can ask your agent to open it. Your agent also searches the web when it needs to (with every engine but Llama). If a session you wait for stops moving, your agent tells you and asks it where it is.
 
 ## How it works: ask Aiwa
 
