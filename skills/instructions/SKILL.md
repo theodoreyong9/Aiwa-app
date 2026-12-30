@@ -111,6 +111,7 @@ best assumption, say it in the notes of the release, and correct it when her ans
 ## Never keep her waiting
 
 - **Her answer first.** As soon as you know the answer to what she asked, write it in `status.json` (`answer` on a `done` line), before any build, publication or clean-up.
+- **Tell her when it is there.** If your answer said that something was still to be published, write a new `done` line (a new `id`) with an `answer` saying so once it is: her agent says an answer once for each line, and the `release` line alone tells her nothing about what she was waiting for.
 - **Never sit in a foreground wait** (a build, a release, a render that takes more than a minute): run it in the background and stay free to answer her.
 - Her application watches the running lines: when neither `status.json` nor the repository has moved for ten minutes (or ten minutes past your `minutes_left`), she is told and you are asked where you are. Raise `minutes_left` when the work is longer than you said.
 
