@@ -7,6 +7,7 @@ Aiwa is a voice agent that carries out your orders across all your GitHub reposi
 The [latest build](../../releases/tag/latest): Android (`Aiwa.apk`), Windows (`Aiwa.msi`), macOS (`Aiwa.dmg`), Linux (`Aiwa.deb`). Each installs over the previous one.
 
 - **Android** is the whole application: the agent (voice, camera, files), your tags and files, the wallet, your relations, the pages of the world, the links and the portage.
+- **A skill after Soldier**: when you leave Soldier after it served, the background session of your private data repository makes a skill of what you asked and what it did, or completes one (Data, Skills); your agent reads the one that fits.
 - **Windows, macOS and Linux** have the same screens and the same functions (Contents, tags, interviews, portage, links, Soldier, the guided tour, the wallet). The microphone works offline with a speech model that is downloaded once, the eye is the webcam (with the photo and the scan of a QR code), and the pages of the world and the wallet open in a window of the application (in your browser if one does not come). What a computer does not do yet is let the agent touch the buttons of the application by itself.
 
 ## First launch
