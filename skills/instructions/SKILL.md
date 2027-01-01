@@ -86,6 +86,7 @@ branch that holds nothing else; create it as an orphan branch the first time). K
 
 - One line per piece of work. `state` is `planned`, `running`, `done` or `blocked`; `title` is a few words she would understand,
   in her language; `minutes_left` is your honest estimate while it runs.
+- **Every new request gets its own line, `running`, before any work**: the next ones of the same session too, also one typed directly in the session, however small. Without it her agenda says nothing and she is not told when it ends.
 - Write it when you start, when the estimate changes a lot, and when you end. A line that is `blocked` says why in its title.
 - When a piece of work ends with a file for her (a film, a page, a document), put it in the same line: `"state":"done","files":["Videos/film.mp4"]`
   (paths in the repository, on its default branch, up to ten). The application then puts it in her files and offers to show it to her; the file itself stays in the repository. Never leave this out: she should not have to ask for it.
