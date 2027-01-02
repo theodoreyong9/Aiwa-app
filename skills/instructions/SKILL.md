@@ -52,6 +52,8 @@ published as an asset of a GitHub release of the repository, never committed int
 **If GitHub refuses you the release (HTTP 403, « not permitted for this session type »): do not stop and do not report the work as blocked. Push the files, on your OWN
 working branch, to `outbox/<tag>/<file>` (one folder per release), and say in your last message where they wait, never that they are published. Then integrate them into the default branch and name them in the `files` of your status line (below): that is how they reach her application, which shows them in her files and offers to open them. A file left on a working branch, or named nowhere, is one she never sees.**
 
+**Your category.** An order can say the category of your session (a folder of `skills/`: docs, slides, images, video, page, app, game, contract, interview, report…, or `soldier`). Each category has its own session on a repository. The skill of Aiwa for your category is the one in the table below; **her own skills of that category come first**: they are listed in the order (repository and path), read each one and follow it before the skill of Aiwa. Her skills live in her data repository, under `skills/<category>/<name>/SKILL.md`. `soldier` has no skill of Aiwa: hers are all there is.
+
 Before you make something, read the skill of its kind and follow it, **at every request**, also in a session that has made one before (never make it your own way from memory):
 
 | Kind | Skill |
