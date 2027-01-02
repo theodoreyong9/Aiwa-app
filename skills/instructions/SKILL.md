@@ -52,7 +52,7 @@ published as an asset of a GitHub release of the repository, never committed int
 **If GitHub refuses you the release (HTTP 403, « not permitted for this session type »): do not stop and do not report the work as blocked. Push the files, on your OWN
 working branch, to `outbox/<tag>/<file>` (one folder per release), and say in your last message where they wait, never that they are published. Then integrate them into the default branch and name them in the `files` of your status line (below): that is how they reach her application, which shows them in her files and offers to open them. A file left on a working branch, or named nowhere, is one she never sees.**
 
-Before you make something, read the skill of its kind and follow it:
+Before you make something, read the skill of its kind and follow it, **at every request**, also in a session that has made one before (never make it your own way from memory):
 
 | Kind | Skill |
 |---|---|
